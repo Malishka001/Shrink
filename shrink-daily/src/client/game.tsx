@@ -3,10 +3,17 @@ import './index.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { navigateTo } from '@devvit/web/client';
+import { useEffect } from 'react';
 import { useCounter } from './hooks/useCounter';
+import { syncWithServer } from './storage';
 
 export const App = () => {
   const { count, username, loading, increment, decrement } = useCounter();
+
+  // Apply any pending mod reset to localStorage before the game reads it.
+  useEffect(() => {
+    void syncWithServer();
+  }, []);
   return (
     <div className="flex relative flex-col justify-center items-center min-h-screen gap-4 bg-white dark:bg-gray-900">
       <img

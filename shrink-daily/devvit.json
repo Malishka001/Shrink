@@ -21,10 +21,17 @@
     "items": [
       {
         "label": "Create a new post",
-        "description": "shrink-daily",
+        "description": "Shrink – today's words",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Reset my Shrink progress",
+        "description": "Clear your own progress for today so you can retest",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/reset-progress"
       },
       {
         "label": "Example form",

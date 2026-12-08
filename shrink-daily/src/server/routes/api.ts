@@ -5,6 +5,8 @@ import type {
   IncrementResponse,
   InitResponse,
 } from '../../shared/api';
+import { dayKey, type SessionResponse } from '../../shared/progress';
+import { getResetEpoch } from '../core/progress';
 
 type ErrorResponse = {
   status: 'error';
@@ -50,6 +52,16 @@ api.get('/init', async (c) => {
       400
     );
   }
+});
+
+api.get('/session', async (c) => {
+  const { userId } = context;
+  const resetEpoch = userId ? await getResetEpoch(userId) : 0;
+  return c.json<SessionResponse>({
+    type: 'session',
+    day: dayKey(),
+    resetEpoch,
+  });
 });
 
 api.post('/increment', async (c) => {
