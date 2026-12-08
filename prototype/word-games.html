@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four word games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful puzzle pull-out, tidy like a newspaper games page
+   IDEA: a stack of four puzzle cards you flip between
+   PICTURE: each game board is the picture, large, at the top of its card
+   COLOUR and TYPE: paper white, ink, tomato accent, highlighter yellow; DM Serif Display + Inter
+   LAYOUT: title, tab row, one game card at a time, max 720px */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#141414);--card:light-dark(#ffffff,#1f1f1f);--ink:light-dark(#171717,#f2f0ea);--mute:light-dark(#5d5b55,#a9a69e);--line:light-dark(#e3e0d6,#343434);--acc:light-dark(#d9442a,#ff7a5c);--hl:light-dark(#ffe06b,#6b5600);--ok:light-dark(#1f8a4c,#4fd187);--okbg:light-dark(#dff3e6,#173a26);--mid:light-dark(#c98a12,#e8b23a);--midbg:light-dark(#fbefd2,#41320f);--nobg:light-dark(#ecebe6,#2b2b2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,40px) 16px 48px}
+.top h1{font-size:clamp(34px,6vw,48px)}
+.top p{color:var(--mute);margin:8px 0 20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border-color:var(--line);background:var(--card)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.game{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.game[hidden]{display:none}
+.game h2{font-size:clamp(30px,5vw,40px)}
+.how{background:var(--bg);border-radius:12px;padding:12px 14px;margin:12px 0 18px;font-size:15px}
+.how b{font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input{flex:1 1 180px}
+.msg{min-height:24px;font-size:14px;color:var(--acc);margin:8px 0}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{font-size:14px;padding:4px 10px;border-radius:8px;background:var(--nobg)}
+.chip.ok{background:var(--okbg);color:var(--ok)}
+.result{display:none;margin-top:14px;padding:14px;border-radius:12px;background:var(--okbg)}
+.result.show{display:block}
+.result.lose{background:var(--nobg)}
+.result p{margin:0 0 8px;white-space:pre-line}
+.primary{background:var(--ink);color:var(--bg)}
+.ghost{border-color:var(--line)}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sample{font-size:12px;color:var(--mute);margin-top:12px}
+</style>
+<div class="wrap">
+  <header class="top">
+    <h1>Four word games</h1>
+    <p>Prototypes for a Reddit daily game. Each has 3 sample puzzles.</p>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-t="fence" aria-selected="true">Fence: sliding</button>
+      <button role="tab" data-t="fence2" aria-selected="false">Fence: you choose</button>
+      <button role="tab" data-t="stowaways" aria-selected="false">Stowaways</button>
+      <button role="tab" data-t="shrink" aria-selected="false">Shrink</button>
+      <button role="tab" data-t="soundalike" aria-selected="false">Soundalike</button>
+      <button role="tab" data-t="reviews" aria-selected="false">One-star reviews</button>
+      <button role="tab" data-t="unscramble" aria-selected="false">Bard or pop?</button>
+    </nav>
+  </header>
+
+<style>
+.fencebox{position:relative;border-radius:12px;overflow:hidden;background:var(--bg);height:clamp(130px,26vw,180px)}
+.fencebox canvas{position:absolute;inset:0;width:100%;height:100%}
+</style>
+  <section class="game" id="fence">
+    <h2>Fence</h2>
+    <div class="how"><b>How to play:</b> A word is hiding behind a fence. Press Start and the fence slowly slides down, showing a little more of each letter. The moment you think you know the word, press Stop and type your guess. The more of the word still hidden when you get it right, the better your score. A wrong guess drops the fence a bit further and it keeps sliding. Three wrong guesses and you're out.</div>
+    <div class="meta"><span>Puzzle <span id="f-n">1</span> of 3 · <b id="f-hid">100%</b> hidden</span><span><span id="f-left">3</span> wrong guesses left</span></div>
+    <div class="fencebox"><canvas id="f-cv"></canvas></div>
+    <div class="row" style="margin-top:12px"><button class="primary" id="f-go" style="flex:1 1 100%">Start</button></div>
+    <form class="row" id="f-form" style="margin-top:8px"><input id="f-in" placeholder="Press Stop, then guess" autocomplete="off" autocapitalize="characters" aria-label="Your guess" disabled><button class="ghost" id="f-sub" disabled>Guess</button></form>
+    <div class="msg" id="f-msg"></div>
+    <div class="chips" id="f-hist"></div>
+    <div class="result" id="f-res"><p id="f-rtext"></p><div class="row"><button class="ghost" data-copy="f">Copy result</button><button class="ghost" id="f-next">Next puzzle</button></div></div>
+  </section>
+
+<style>
+.lower{display:flex;gap:12px;align-items:center;margin-top:12px}
+.lower input[type=range]{flex:1;accent-color:var(--acc);min-height:44px}
+.lower b{min-width:46px;text-align:right}
+.planks{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.planks span{font-size:14px;color:var(--mute);margin-right:4px}
+.planks button{min-width:44px;padding:0 10px;border-color:#8a5518;background:light-dark(#f4e3c8,#3a2a14)}
+.planks button:disabled{opacity:.45;cursor:default}
+.score{font-size:20px;font-weight:600;color:var(--acc)}
+</style>
+  <section class="game" id="fence2" hidden>
+    <h2>Fence: you choose</h2>
+    <div class="how"><b>How to play:</b> A word is hiding behind a fence and you start with 100 points. Drag the slider to lower the fence. Each 1% you lower costs 1 point, and it never goes back up. Or knock out a single plank to see one letter in full, for 15 points. Guess whenever you like, but each wrong guess costs 10. The fence only comes down halfway, so you'll never see the whole word. You get 6 guesses. Solve it with as many points left as you can.</div>
+    <div class="meta"><span>Puzzle <span id="g-n">1</span> of 3 · <span class="score" id="g-pts">100</span> points</span><span><span id="g-left">6</span> guesses left</span></div>
+    <div class="fencebox"><canvas id="g-cv"></canvas></div>
+    <div class="lower"><span style="font-size:14px;color:var(--mute)">Lower</span><input type="range" id="g-sl" min="0" max="50" step="1" value="0" aria-label="Lower the fence"><b id="g-low">0%</b></div>
+    <div class="planks" id="g-planks"></div>
+    <form class="row" id="g-form" style="margin-top:12px"><input id="g-in" placeholder="Your guess" autocomplete="off" autocapitalize="characters" aria-label="Your guess"><button class="primary">Guess</button></form>
+    <div class="msg" id="g-msg"></div>
+    <div class="chips" id="g-hist"></div>
+    <div class="result" id="g-res"><p id="g-rtext"></p><div class="row"><button class="ghost" data-copy="g">Copy result</button><button class="ghost" id="g-next">Next puzzle</button></div></div>
+  </section>
+
+<style>
+.sent{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(24px,4.6vw,34px);line-height:1.6;margin:6px 0 4px;user-select:none}
+.sent .w{display:inline-block;white-space:nowrap;margin-right:.32em}
+.sent .l{cursor:pointer;padding:0 1px;border-radius:4px}
+.sent .l:hover{background:var(--nobg)}
+.sent .l.sel{background:var(--hl)}
+.sent .l.found{background:var(--okbg);color:var(--ok)}
+.slots{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.slot{display:flex;gap:3px}
+.slot span{width:26px;height:32px;border-bottom:2px solid var(--ink);display:grid;place-items:center;font-weight:600}
+</style>
+  <section class="game" id="stowaways" hidden>
+    <h2>Stowaways</h2>
+    <div class="how"><b>How to play:</b> Animals are hiding inside the sentence, stretched across the gaps between words. In "Do glamorous", a DOG is hiding. Tap the first letter of a hidden animal, then tap its last letter. The blanks show how many animals there are and how long each one is.</div>
+    <div class="meta"><span>Puzzle <span id="s-n">1</span> of 3</span><span><span id="s-found">0</span> found</span></div>
+    <div class="slots" id="s-slots"></div>
+    <div class="sent" id="s-sent"></div>
+    <div class="msg" id="s-msg"></div>
+    <div class="row"><button class="ghost" id="s-clear">Clear selection</button><button class="ghost" id="s-reveal">Give up</button></div>
+    <div class="result" id="s-res"><p id="s-rtext"></p><div class="row"><button class="ghost" data-copy="s">Copy result</button><button class="ghost" id="s-next">Next puzzle</button></div></div>
+  </section>
+
+<style>
+.tiles{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.tiles button{min-width:48px;height:56px;font-size:24px;font-weight:600;text-transform:uppercase;border-color:var(--ink);background:var(--card);padding:0}
+.tiles button:hover{background:var(--hl)}
+.path{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:15px;color:var(--mute);margin:10px 0}
+.path b{color:var(--ink);font-weight:600;text-transform:uppercase}
+</style>
+  <section class="game" id="shrink" hidden>
+    <h2>Shrink</h2>
+    <div class="how"><b>How to play:</b> Tap a letter to pluck it out of the word. The letters that are left must still spell a real word, in the same order. Keep plucking, one letter at a time, until you're down to a single letter. Hit a dead end? Use Undo and try a different letter.</div>
+    <div class="meta"><span>Puzzle <span id="k-n">1</span> of 3</span><span><span id="k-len">9</span> letters</span></div>
+    <div class="tiles" id="k-tiles"></div>
+    <div class="msg" id="k-msg"></div>
+    <div class="path" id="k-path"></div>
+    <div class="row"><button class="ghost" id="k-undo">Undo</button><button class="ghost" id="k-restart">Restart</button></div>
+    <div class="result" id="k-res"><p id="k-rtext"></p><div class="row"><button class="ghost" data-copy="k">Copy result</button><button class="ghost" id="k-next">Next puzzle</button></div></div>
+  </section>
+
+<style>
+.grid{display:grid;gap:8px;margin:10px 0}
+.grow{display:flex;gap:10px;align-items:center}
+.grow .gw{width:84px;font-size:14px;color:var(--mute);text-transform:uppercase;font-weight:600}
+.snds{display:flex;gap:6px;flex-wrap:wrap}
+.snd{min-width:58px;height:48px;padding:0 8px;border-radius:10px;display:grid;place-items:center;font-weight:600;font-size:16px;background:var(--nobg)}
+.snd.g{background:var(--okbg);color:var(--ok)}
+.snd.y{background:var(--midbg);color:var(--mid)}
+.snd.e{background:transparent;border:2px dashed var(--line)}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+</style>
+  <section class="game" id="soundalike" hidden>
+    <h2>Soundalike</h2>
+    <div class="how"><b>How to play:</b> Guess the secret word by how it <i>sounds</i>, not how it's spelled. Type any word and it gets split into its sounds. Green means right sound, right spot. Yellow means the sound is in the word but somewhere else. Spelling doesn't matter, so "night" and "knight" are the same guess. You have 6 tries.</div>
+    <div class="meta"><span>Puzzle <span id="d-n">1</span> of 3</span><span><span id="d-left">6</span> guesses left</span></div>
+    <div class="grow"><span class="gw">Secret</span><div class="snds" id="d-secret"></div></div>
+    <div class="grid" id="d-grid"></div>
+    <form class="row" id="d-form"><input id="d-in" placeholder="Any word" autocomplete="off" aria-label="Your guess"><button class="primary">Guess</button></form>
+    <div class="msg" id="d-msg"></div>
+    <div class="key"><span><i style="background:var(--okbg);outline:1px solid var(--ok)"></i>Right sound, right spot</span><span><i style="background:var(--midbg);outline:1px solid var(--mid)"></i>Sound is in the word</span><span><i style="background:var(--nobg)"></i>Not in the word</span></div>
+    <div class="result" id="d-res"><p id="d-rtext"></p><div class="row"><button class="ghost" data-copy="d">Copy result</button><button class="ghost" id="d-next">Next puzzle</button></div></div>
+  </section>
+<style>
+.rev{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;background:var(--bg)}
+.rev .st{color:var(--mid);font-size:15px;letter-spacing:1px}
+.rev h3{font:600 16px/1.3 Inter,sans-serif;margin:2px 0 4px}
+.rev p{margin:0;white-space:pre-line}
+.rev .by{font-size:13px;color:var(--mute);margin-top:6px;font-style:italic}
+.rev .by .bar{background:var(--ink);color:transparent;border-radius:3px;user-select:none}
+.locked{border-style:dashed;color:var(--mute);font-size:14px;text-align:center;padding:14px}
+</style>
+  <section class="game" id="reviews" hidden>
+    <h2>One-star reviews</h2>
+    <div class="how"><b>How to play:</b> Some very unhappy customers have reviewed a famous story. Guess the movie or book. Every wrong guess unlocks another review, and each one gets more obvious. Still stuck after all five? Your last hint reveals who wrote them. Six guesses in all.</div>
+    <div class="meta"><span>Puzzle <span id="r-n">1</span> of 3</span><span><span id="r-left">6</span> guesses left</span></div>
+    <div id="r-list"></div>
+    <form class="row" id="r-form"><input id="r-in" placeholder="Movie or book title" autocomplete="off" aria-label="Your guess"><button class="primary">Guess</button></form>
+    <div class="msg" id="r-msg"></div>
+    <div class="chips" id="r-hist"></div>
+    <div class="result" id="r-res"><p id="r-rtext"></p><div class="row"><button class="ghost" data-copy="r">Copy result</button><button class="ghost" id="r-next">Next puzzle</button></div></div>
+  </section>
+
+<style>
+.built{min-height:64px;border:2px dashed var(--line);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:"DM Serif Display",Georgia,serif;font-size:22px}
+.built:empty::before{content:"Tap words below to build the quote";font:14px Inter,sans-serif;color:var(--mute)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.wt{font-family:"DM Serif Display",Georgia,serif;font-size:20px;border-color:var(--line);background:var(--card)}
+.built .wt{border-color:var(--ink);background:var(--hl);min-height:40px;font-size:20px}
+.built.good{border-color:var(--ok);border-style:solid}
+.callrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 4px}
+.callrow span{font-size:14px;color:var(--mute)}
+.pts{font-weight:600;color:var(--acc)}
+</style>
+  <section class="game" id="unscramble" hidden>
+    <h2>Bard or pop?</h2>
+    <div class="how"><b>How to play:</b> A quote has been cut into loose words. Tap them in the right order to rebuild it, and tap a placed word to send it back. The quote is either Shakespeare or a pop song. Make the call whenever you're ready. Call it before placing any words for 3 points, before placing half of them for 2, or wait until the end for 1. A wrong call scores nothing, but you still finish the quote.</div>
+    <div class="meta"><span>Puzzle <span id="u-n">1</span> of 3</span><span>Call it now for <span class="pts" id="u-pts">3 points</span></span></div>
+    <div class="built" id="u-built"></div>
+    <div class="bank" id="u-bank"></div>
+    <div class="callrow" id="u-call"><span>Who wrote it?</span><button class="ghost" data-src="bard">Shakespeare</button><button class="ghost" data-src="pop">Pop song</button></div>
+    <div class="msg" id="u-msg"></div>
+    <div class="result" id="u-res"><p id="u-rtext"></p><div class="row"><button class="ghost" data-copy="u">Copy result</button><button class="ghost" id="u-next">Next puzzle</button></div></div>
+  </section>
+  <p class="sample">Sample puzzles for testing. Soundalike uses the CMU Pronouncing Dictionary. The pop lines in Bard or pop? are original, written for this demo.</p>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const share={};
+function showRes(p,text,win){$(p+'-rtext').textContent=text;const r=$(p+'-res');r.classList.add('show');r.classList.toggle('lose',!win);share[p]=text;}
+function hideRes(p){$(p+'-res').classList.remove('show');}
+function say(p,t){const m=$(p+'-msg');m.textContent=t;}
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const t=share[b.dataset.copy]||'';try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy result',1500)},()=>{b.textContent='Copy failed'})}catch(e){b.textContent='Copy failed'}}));
+
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function show(t){if(!$(t))t='fence';tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.game').forEach(g=>g.hidden=g.id!==t);if(t==='fence')fDraw();}
+tabs.forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.t;show(b.dataset.t);}));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+const F={words:['COCOA','PROBE','BOUGH'],i:0,frac:0,moving:false,wrong:0,done:false,last:0,secs:60};
+const cv=$('f-cv');
+function fDraw(){
+  const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;
+  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,r.width,r.height);
+  const w=F.words[F.i];const size=Math.min(r.height*0.62,r.width/(w.length*0.85));
+  c.font='700 '+size+'px Georgia, serif';c.textAlign='center';c.textBaseline='alphabetic';
+  const m=c.measureText(w);const asc=m.actualBoundingBoxAscent;const base=r.height/2+asc/2;const top=base-asc;
+  c.fillStyle=getComputedStyle(document.body).color;c.fillText(w,r.width/2,base);
+  const frac=F.done?1.6:F.frac;const fy=top+asc*frac;
+  c.fillStyle='#b5762a';c.fillRect(0,fy,r.width,r.height-fy);
+  c.fillStyle='#8a5518';for(let x=0;x<r.width;x+=36)c.fillRect(x,fy,3,r.height);c.fillRect(0,fy,r.width,5);
+  c.fillStyle='#5e3a10';for(let x=18;x<r.width;x+=36){c.beginPath();c.arc(x,fy+16,2.5,0,7);c.fill();}
+}
+new ResizeObserver(fDraw).observe(cv);
+function fHid(){$('f-hid').textContent=Math.round((1-F.frac)*100)+'%';}
+function fUi(){const go=$('f-go');go.textContent=F.done?'Done':F.moving?'Stop':(F.frac>0?'Keep sliding':'Start');go.disabled=F.done;
+  const canGuess=!F.moving&&!F.done&&F.frac>0;$('f-in').disabled=!canGuess;$('f-sub').disabled=!canGuess;$('f-left').textContent=3-F.wrong;fHid();}
+function fTick(ts){if(!F.moving)return;const dt=F.last?(ts-F.last)/1000:0;F.last=ts;F.frac=Math.min(1,F.frac+dt/F.secs);fDraw();fHid();
+  if(F.frac>=1){F.moving=false;fUi();say('f','The fence is all the way down. Make your guess.');$('f-in').focus();return}requestAnimationFrame(fTick);}
+function fStart(){F.moving=true;F.last=0;say('f','');fUi();requestAnimationFrame(fTick);}
+function fStop(){F.moving=false;fUi();say('f','Stopped. What\'s the word?');$('f-in').focus();}
+$('f-go').addEventListener('click',()=>{if(F.done)return;F.moving?fStop():fStart();});
+function fLoad(){F.moving=false;F.frac=0;F.wrong=0;F.done=false;$('f-n').textContent=F.i+1;$('f-hist').innerHTML='';say('f','');hideRes('f');fUi();fDraw();}
+$('f-form').addEventListener('submit',e=>{e.preventDefault();if(F.done||F.moving)return;const inp=$('f-in');const v=inp.value.trim().toUpperCase();
+  if(!v){say('f','Type a guess first.');shake(inp);return}if(!/^[A-Z]+$/.test(v)){say('f','Letters only.');shake(inp);return}
+  say('f','');inp.value='';const ch=document.createElement('span');ch.className='chip';ch.textContent=v;$('f-hist').appendChild(ch);
+  const hid=Math.round((1-F.frac)*100);
+  if(v===F.words[F.i]){ch.classList.add('ok');F.done=true;fUi();showRes('f','Fence #'+(F.i+1)+': got it with '+hid+'% of the word still hidden. '+'❌'.repeat(F.wrong)+'✅',true);}
+  else{F.wrong++;F.frac=Math.min(1,F.frac+0.08);
+    if(F.wrong>=3){F.done=true;fUi();showRes('f','The word was '+F.words[F.i]+'. Fence #'+(F.i+1)+': ❌❌❌',false);}
+    else{say('f','Not it. The fence drops a bit and keeps sliding.');fStart();}}
+  fDraw();});
+$('f-in').addEventListener('input',()=>say('f',''));
+$('f-next').addEventListener('click',()=>{F.i=(F.i+1)%F.words.length;fLoad();});
+
+const S={puz:[
+ {text:'Do glamorous chefs ever just be a relaxed cook?',ans:['DOG','BEAR'],bonus:[]},
+ {text:'The music came lately, so we stayed in the slow lane.',ans:['EMU','CAMEL','OWL'],bonus:[]},
+ {text:'Was Petra eating those almonds or the big nuts?',ans:['WASP','SEAL','GNU'],bonus:['ASP']}],i:0,a:null,found:[],letters:'',gave:false,tries:0};
+function sLoad(){const p=S.puz[S.i];S.a=null;S.found=[];S.gave=false;S.tries=0;$('s-n').textContent=S.i+1;$('s-found').textContent='0 of '+p.ans.length;say('s','');hideRes('s');
+  let idx=0,html='';S.letters='';
+  p.text.split(' ').forEach(w=>{html+='<span class="w">';for(const ch of w){if(/[a-z]/i.test(ch)){html+='<span class="l" data-i="'+idx+'">'+ch+'</span>';S.letters+=ch.toUpperCase();idx++;}else html+=ch;}html+='</span> ';});
+  $('s-sent').innerHTML=html;sSlots();}
+function sSlots(){const p=S.puz[S.i];$('s-slots').innerHTML=p.ans.map(a=>{const f=S.found.includes(a)||S.gave;return '<div class="slot">'+[...a].map(ch=>'<span>'+(f?ch:'')+'</span>').join('')+'</div>'}).join('');}
+function sMark(){document.querySelectorAll('#s-sent .l').forEach(el=>el.classList.toggle('sel',S.a!==null&&+el.dataset.i===S.a));}
+function sFound(st,en){document.querySelectorAll('#s-sent .l').forEach(el=>{const i=+el.dataset.i;if(i>=st&&i<=en)el.classList.add('found')});}
+$('s-sent').addEventListener('click',e=>{const el=e.target.closest('.l');if(!el||S.gave||S.found.length===S.puz[S.i].ans.length)return;const i=+el.dataset.i;
+  if(S.a===null){S.a=i;sMark();say('s','Now tap the last letter.');return}
+  let st=Math.min(S.a,i),en=Math.max(S.a,i);S.a=null;sMark();const w=S.letters.slice(st,en+1);const p=S.puz[S.i];
+  if(en-st<2){say('s','Too short. Animals here are 3 letters or more.');return}
+  S.tries++;
+  if(p.ans.includes(w)&&!S.found.includes(w)){S.found.push(w);sFound(st,en);say('s','Found a '+w+'!');}
+  else if(S.found.includes(w))say('s','You already found that one.');
+  else if(p.bonus.includes(w))say('s',w+' is an animal too, but not one of today\'s. Keep looking.');
+  else say('s','"'+w+'" isn\'t a hidden animal.');
+  $('s-found').textContent=S.found.length+' of '+p.ans.length;sSlots();
+  if(S.found.length===p.ans.length){const miss=S.tries-p.ans.length;showRes('s','Stowaways #'+(S.i+1)+': found all '+p.ans.length+' with '+miss+' wrong tap'+(miss===1?'':'s')+'. '+'🐾'.repeat(p.ans.length)+'❌'.repeat(Math.min(miss,6)),true);}});
+$('s-clear').addEventListener('click',()=>{S.a=null;sMark();say('s','');});
+$('s-reveal').addEventListener('click',()=>{const p=S.puz[S.i];if(S.found.length===p.ans.length)return;S.gave=true;p.ans.forEach(a=>{const st=S.letters.indexOf(a);if(st>=0)sFound(st,st+a.length-1)});sSlots();showRes('s','Stowaways #'+(S.i+1)+': found '+S.found.length+' of '+p.ans.length+' before giving up.',false);});
+$('s-next').addEventListener('click',()=>{S.i=(S.i+1)%S.puz.length;sLoad();});
+
+const KW={"startling":["startling","starling","starting","staling","staring","tarting","stating","taring","saring","string","sating","statin","sarin","sting","strig","satin","stain","sari","ting","sing","trig","sati","tain","ain","sin","san","sar","tin","rig","sat","tan","tai","in","an","si","ar","ti","at","ta","i","a"],"sparkling":["sparkling","sparling","sparking","parling","sparing","parking","sarking","paling","paring","saring","spring","arking","parkin","pling","sarin","sprig","aking","ling","ping","sari","prig","pang","sang","span","pain","spin","king","akin","park","lin","pig","pin","ain","sin","san","sar","rig","pan","sag","spa","kin","ark","par","in","li","pi","an","si","ar","pa","ag","ki","i","a"],"pirates":["pirates","prates","pirate","rates","pates","prats","prate","irate","rats","rate","pats","pate","prat","ats","ate","rat","pas","pat","te","as","at","pa","a"]};
+const K={starts:['startling','sparkling','pirates'],i:0,path:[]};
+function kRender(){const w=K.path[K.path.length-1];$('k-len').textContent=w.length+' letter'+(w.length===1?'':'s');
+  $('k-tiles').innerHTML=[...w].map((ch,i)=>'<button data-i="'+i+'" aria-label="Remove '+ch+'">'+ch+'</button>').join('');
+  $('k-path').innerHTML=K.path.map(p=>'<b>'+p+'</b>').join(' <span aria-hidden="true">→</span> ');}
+function kLoad(){K.path=[K.starts[K.i]];$('k-n').textContent=K.i+1;say('k','');hideRes('k');kRender();}
+$('k-tiles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=K.path[K.path.length-1];if(w.length===1)return;const i=+b.dataset.i;const n=w.slice(0,i)+w.slice(i+1);
+  if(KW[K.starts[K.i]].includes(n)){K.path.push(n);say('k','');kRender();
+    if(n.length===1){showRes('k','Shrink #'+(K.i+1)+': '+K.starts[K.i].toUpperCase()+' all the way down to '+n.toUpperCase()+' in '+(K.path.length-1)+' plucks. 🔤➡️'+n.toUpperCase(),true);}
+    else if(![...n].some((_,j)=>KW[K.starts[K.i]].includes(n.slice(0,j)+n.slice(j+1)))){say('k','Dead end: no letter can be removed from '+n.toUpperCase()+'. Undo and try another path.');}}
+  else{say('k',n.toUpperCase()+' isn\'t a word. Try another letter.');shake($('k-tiles'));}});
+$('k-undo').addEventListener('click',()=>{if(K.path.length>1){K.path.pop();say('k','');hideRes('k');kRender();}});
+$('k-restart').addEventListener('click',kLoad);
+$('k-next').addEventListener('click',()=>{K.i=(K.i+1)%K.starts.length;kLoad();});
+
+const NAMES={AA:'ah',AE:'a',AH:'uh',AO:'aw',AW:'ow',AY:'eye',EH:'eh',ER:'er',EY:'ay',IH:'ih',IY:'ee',OW:'oh',OY:'oy',UH:'uu',UW:'oo',B:'b',CH:'ch',D:'d',DH:'th',F:'f',G:'g',HH:'h',JH:'j',K:'k',L:'l',M:'m',N:'n',NG:'ng',P:'p',R:'r',S:'s',SH:'sh',T:'t',TH:'th',V:'v',W:'w',Y:'y',Z:'z',ZH:'zh'};
+const D={puz:[{w:'KNIFE',p:['N','AY','F']},{w:'PHONE',p:['F','OW','N']},{w:'LAUGH',p:['L','AE','F']}],i:0,t:0,done:false,rows:[],dict:null};
+fetch('snd.json').then(r=>r.json()).then(j=>{D.dict=j}).catch(()=>{say('d','Couldn\'t load the dictionary. Reload the page to try again.')});
+function dLoad(){D.t=0;D.done=false;D.rows=[];$('d-n').textContent=D.i+1;$('d-left').textContent=6;$('d-grid').innerHTML='';say('d','');hideRes('d');
+  $('d-secret').innerHTML=D.puz[D.i].p.map(()=>'<span class="snd e"></span>').join('');}
+function score(g,a){const res=g.map(()=>'n');const left={};a.forEach((s,i)=>{if(g[i]===s)res[i]='g';else left[s]=(left[s]||0)+1});g.forEach((s,i)=>{if(res[i]!=='g'&&left[s]){res[i]='y';left[s]--}});return res;}
+$('d-form').addEventListener('submit',e=>{e.preventDefault();if(D.done)return;const inp=$('d-in');const v=inp.value.trim().toLowerCase();
+  if(!v){say('d','Type a word first.');shake(inp);return}
+  if(!D.dict){say('d','Still loading the dictionary. Try again in a second.');return}
+  const pr=D.dict[v];if(!pr){say('d','"'+v+'" isn\'t in the dictionary. Try another word.');shake(inp);return}
+  say('d','');inp.value='';const g=pr.split(' ');const a=D.puz[D.i].p;const sc=score(g,a);D.rows.push(sc);
+  const row=document.createElement('div');row.className='grow';const lab=document.createElement('span');lab.className='gw';lab.textContent=v;row.appendChild(lab);
+  const box=document.createElement('div');box.className='snds';g.forEach((s,i)=>{const t=document.createElement('span');t.className='snd '+sc[i];t.textContent=NAMES[s]||s;box.appendChild(t)});row.appendChild(box);$('d-grid').appendChild(row);
+  D.t++;$('d-left').textContent=6-D.t;
+  const em=D.rows.map(r=>r.map(x=>x==='g'?'🟩':x==='y'?'🟨':'⬜').join('')).join('\n');
+  if(g.join(' ')===a.join(' ')){D.done=true;$('d-secret').innerHTML=a.map(s=>'<span class="snd g">'+NAMES[s]+'</span>').join('');showRes('d','Soundalike #'+(D.i+1)+': got it in '+D.t+'/6. The word was '+D.puz[D.i].w+'.\n'+em,true);}
+  else if(D.t>=6){D.done=true;$('d-secret').innerHTML=a.map(s=>'<span class="snd">'+NAMES[s]+'</span>').join('');showRes('d','Soundalike #'+(D.i+1)+': X/6. The word was '+D.puz[D.i].w+'.\n'+em,false);}});
+$('d-in').addEventListener('input',()=>say('d',''));
+$('d-next').addEventListener('click',()=>{D.i=(D.i+1)%D.puz.length;dLoad();});
+
+const R={puz:[
+ {ans:['lionking','thelionking'],title:'The Lion King',revs:[
+  {s:1,h:'great views, management is the problem',b:'Rented a place on top of a giant rock. Gorgeous sunrises, the whole valley bows to you in the morning. Then the new manager moved in and let everything go. No food, no water, and the new tenants laugh ALL NIGHT.',by:'A hornbill, former royal advisor'},
+  {s:1,h:'my arms still hurt',b:'was asked to hold a newborn up over a cliff edge in front of literally every animal for miles. no rehearsal. no thank you. kid turned out to be a handful.',by:'A baboon, part-time spiritual consultant'},
+  {s:2,h:'two stars, he did eat the bugs',b:'took in a runaway teenager. taught him our whole no-worries lifestyle, fed him grubs for YEARS. he left the second his childhood friend showed up.\nEDIT: he came back for us. we live with lions now. please send help',by:'A meerkat and a warthog'},
+  {s:1,h:'do not attend family events in a gorge',b:'My uncle told me to wait on a rock because he had a surprise for me. The surprise was a stampede.',by:'A young lion'},
+  {s:1,h:'terrible staff',b:'Did everything for this kingdom. Hired hyenas, which in hindsight. They turned on me the moment things got rough. Zero loyalty. Would not hire again.',by:'An uncle with a scar over one eye'}]},
+ {ans:['frankenstein','mary shelley frankenstein'],title:'Frankenstein',revs:[
+  {s:1,h:'the ice was fine. the GUEST was the problem',b:'picked up a half dead man off an ice floe. he talked for WEEKS. about himself. kept telling me to "learn from his miseries" ok buddy',by:'R. Walton, ship captain'},
+  {s:1,h:'Do NOT send your boys to Ingolstadt',b:'Paid for two years of study. Not one letter home. He came back thin as a rake and will not say what he studied.\nEDIT: still won\'t say. his friend Henry won\'t either.',by:'A worried father, Geneva'},
+  {s:2,h:'two stars for the wedding',b:'zero for the honeymoon.',by:'Elizabeth L., newlywed'},
+  {s:1,h:'passion project, ruined',b:'Months of work alone in my apartment, gathering materials from places I won\'t list. Landlord kept asking about the smell. Final result: absolutely not what I pictured.',by:'Victor, independent researcher'},
+  {s:1,h:'I have read Milton, Plutarch and Goethe',b:'and none of them prepared me for this father. He made me, looked at me once, and fled.\nResponse from the owner: We\'re sorry for your experience. The guest was not authorised to leave the premises.',by:'(no username), 8 ft tall'}]},
+ {ans:['cinderella','aschenputtel'],title:'Cinderella (the Grimm version)',revs:[
+  {s:1,h:'the shoe was rigged',b:'they said if the shoe fits. it did NOT fit. mom handed me a knife and said once you\'re queen you won\'t need to walk. still didn\'t get him.',by:'The older stepsister'},
+  {s:1,h:'same experience as my sister but heel',b:'she cut off a toe, I cut off a heel. the birds snitched on both of us.',by:'The younger stepsister'},
+  {s:1,h:'put pitch on the stairs and STILL',b:'a girl kept running off at the end of the party, three nights in a row. I had the staircase painted with pitch to catch her. all I got was one golden shoe.',by:'A prince, organiser of a three-day festival'},
+  {s:2,h:'a tree did all the work',b:'planted a twig on a grave and watered it with my tears for years. it finally gives me ONE dress. two stars for the dress.',by:'A girl who sleeps in the ashes'},
+  {s:1,h:'wedding photos ruined',b:'pigeons pecked out the eyes of half the bride\'s family during the ceremony. kind of their own fault honestly.',by:'A wedding guest'}]}],i:0,t:0,done:false};
+const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim().replace(/^the /,'').replace(/ /g,'');
+function rRender(){const p=R.puz[R.i];const shown=Math.min(R.done?5:R.t+1,5);const sig=R.done||R.t>=5;let h='';
+  for(let k=0;k<5;k++){const r=p.revs[k];if(k<shown){h+='<div class="rev"><div class="st">'+'★'.repeat(r.s)+'☆'.repeat(5-r.s)+'</div><h3></h3><p></p><div class="by">— '+(sig?'<span class="sig"></span>':'<span class="bar">'+'x'.repeat(14)+'</span>')+'</div></div>';}
+   else h+='<div class="rev locked">Review '+(k+1)+' unlocks after a wrong guess</div>';}
+  if(!sig)h+='<div class="rev locked">Last hint: who wrote these reviews</div>';
+  $('r-list').innerHTML=h;const cards=$('r-list').querySelectorAll('.rev:not(.locked)');
+  cards.forEach((c,k)=>{c.querySelector('h3').textContent=p.revs[k].h;c.querySelector('p').textContent=p.revs[k].b;const s=c.querySelector('.sig');if(s)s.textContent=p.revs[k].by;});}
+function rLoad(){R.t=0;R.done=false;$('r-n').textContent=R.i+1;$('r-left').textContent=6;$('r-hist').innerHTML='';say('r','');hideRes('r');rRender();}
+$('r-form').addEventListener('submit',e=>{e.preventDefault();if(R.done)return;const inp=$('r-in');const v=inp.value.trim();
+  if(!v){say('r','Type a title first.');shake(inp);return}say('r','');inp.value='';const p=R.puz[R.i];
+  const ch=document.createElement('span');ch.className='chip';ch.textContent=v;$('r-hist').appendChild(ch);
+  const n=norm(v);if(p.ans.some(a=>norm(a)===n)){ch.classList.add('ok');R.done=true;const used=R.t+1;
+    showRes('r','One-star reviews #'+(R.i+1)+': '+p.title+', solved on hint '+used+' of 6.\n'+'⭐'.repeat(Math.min(used,5))+(used===6?'🕵️':'')+'⬛'.repeat(6-used),true);}
+  else{R.t++;if(R.t>=6){R.done=true;showRes('r','It was '+p.title+'. One-star reviews #'+(R.i+1)+': X/6',false);}else if(R.t===5)say('r','Last chance. The reviewers are revealed.');}
+  $('r-left').textContent=Math.max(0,6-R.t-(R.done&&n&&p.ans.some(a=>norm(a)===n)?1:0));rRender();});
+$('r-in').addEventListener('input',()=>say('r',''));
+$('r-next').addEventListener('click',()=>{R.i=(R.i+1)%R.puz.length;rLoad();});
+
+const U={puz:[
+ {q:'The course of true love never did run smooth',src:'bard',note:'Shakespeare, A Midsummer Night\'s Dream'},
+ {q:'We were a story no one else could read',src:'pop',note:'Pop song (an original line written for this demo)'},
+ {q:'Love looks not with the eyes but with the mind',src:'bard',note:'Shakespeare, A Midsummer Night\'s Dream'}],i:0,bank:[],built:[],call:null,pts:0,done:false};
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b.join(' ')===a.join(' ')?shuffle(a):b;}
+function uPts(){const n=U.puz[U.i].q.split(' ').length;const k=U.built.length;return k===0?3:k<n/2?2:1;}
+function uRender(){const mk=(w,i,where)=>'<button class="wt" data-w="'+where+'" data-i="'+i+'"></button>';
+  $('u-built').innerHTML=U.built.map((w,i)=>mk(w,i,'b')).join('');$('u-bank').innerHTML=U.bank.map((w,i)=>mk(w,i,'k')).join('');
+  $('u-built').querySelectorAll('.wt').forEach((b,i)=>b.textContent=U.built[i]);$('u-bank').querySelectorAll('.wt').forEach((b,i)=>b.textContent=U.bank[i]);
+  $('u-pts').textContent=U.call?(U.call==='right'?'locked: '+U.pts+' pt'+(U.pts===1?'':'s'):'locked: 0 points'):uPts()+' point'+(uPts()===1?'':'s');
+  $('u-call').querySelectorAll('button').forEach(b=>b.disabled=!!U.call||U.done);}
+function uLoad(){const p=U.puz[U.i];U.built=[];U.bank=shuffle(p.q.split(' '));U.call=null;U.pts=0;U.done=false;$('u-n').textContent=U.i+1;$('u-built').classList.remove('good');say('u','');hideRes('u');uRender();}
+function uFinish(){const p=U.puz[U.i];U.done=true;$('u-built').classList.add('good');
+  const win=U.call==='right';showRes('u','Bard or pop? #'+(U.i+1)+': '+(win?U.pts+' point'+(U.pts===1?'':'s'):'0 points')+'. '+(win?'🎭'.repeat(U.pts):'🙈')+'\n"'+p.q+'"\n'+p.note,win);uRender();}
+function uCheck(){const p=U.puz[U.i];if(U.bank.length)return;
+  if(U.built.join(' ')!==p.q){say('u','Not quite in the right order. Tap a placed word to send it back.');shake($('u-built'));return}
+  say('u','');if(!U.call){say('u','Quote complete. Now make your call for 1 point.');U.done=false;$('u-built').classList.add('good');return}uFinish();}
+function uMove(e){const b=e.target.closest('.wt');if(!b||U.done)return;const i=+b.dataset.i;
+  if(b.dataset.w==='k'){U.built.push(U.bank.splice(i,1)[0]);}else{if(U.built.join(' ')===U.puz[U.i].q&&!U.call)return;U.bank.push(U.built.splice(i,1)[0]);$('u-built').classList.remove('good');}
+  say('u','');uRender();uCheck();}
+$('u-bank').addEventListener('click',uMove);$('u-built').addEventListener('click',uMove);
+$('u-call').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||U.call||U.done)return;const p=U.puz[U.i];const pts=uPts();
+  if(b.dataset.src===p.src){U.call='right';U.pts=pts;say('u','Correct call, '+pts+' point'+(pts===1?'':'s')+' locked in. '+(U.bank.length?'Now finish the quote.':''));}
+  else{U.call='wrong';say('u','Wrong call. Finish the quote anyway.');}
+  uRender();if(!U.bank.length&&U.built.join(' ')===p.q)uFinish();});
+$('u-next').addEventListener('click',()=>{U.i=(U.i+1)%U.puz.length;uLoad();});
+
+const G={words:['COCOA','PROBE','BOUGH'],i:0,low:0,wrong:0,knock:new Set(),done:false};
+const gcv=$('g-cv');
+function gPts(){return Math.max(0,100-G.low-10*G.wrong-15*G.knock.size);}
+function gDraw(){
+  const r=gcv.getBoundingClientRect();if(!r.width)return;const dpr=window.devicePixelRatio||1;gcv.width=r.width*dpr;gcv.height=r.height*dpr;
+  const c=gcv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,r.width,r.height);
+  const w=G.words[G.i];const size=Math.min(r.height*0.62,r.width/(w.length*0.85));
+  c.font='700 '+size+'px Georgia, serif';c.textAlign='left';c.textBaseline='alphabetic';
+  const ws=[...w].map(ch=>c.measureText(ch).width);const tot=ws.reduce((a,b)=>a+b,0);const asc=c.measureText(w).actualBoundingBoxAscent;
+  const base=r.height/2+asc/2;const top=base-asc;let x=(r.width-tot)/2;const cols=[];
+  c.fillStyle=getComputedStyle(document.body).color;
+  [...w].forEach((ch,k)=>{c.fillText(ch,x,base);cols.push([x-2,x+ws[k]+2]);x+=ws[k];});
+  if(G.done)return;
+  const fy=top+asc*(G.low/100);
+  const gaps=[...G.knock].map(k=>cols[k]).sort((a,b)=>a[0]-b[0]);
+  const segs=[];let s=0;gaps.forEach(([a,b])=>{if(a>s)segs.push([s,a]);s=Math.max(s,b)});if(s<r.width)segs.push([s,r.width]);
+  segs.forEach(([a,b])=>{c.fillStyle='#b5762a';c.fillRect(a,fy,b-a,r.height-fy);c.fillStyle='#8a5518';c.fillRect(a,fy,b-a,5);
+    for(let px=Math.ceil(a/36)*36;px<b;px+=36)c.fillRect(px,fy,3,r.height-fy);
+    c.fillStyle='#5e3a10';for(let px=Math.ceil((a-18)/36)*36+18;px<b;px+=36){c.beginPath();c.arc(px,fy+16,2.5,0,7);c.fill();}});
+}
+new ResizeObserver(gDraw).observe(gcv);
+function gUi(){$('g-pts').textContent=gPts();$('g-low').textContent=G.low+'%';$('g-sl').value=G.low;$('g-sl').disabled=G.done;$('g-left').textContent=6-G.wrong;
+  const w=G.words[G.i];$('g-planks').innerHTML='<span>Knock out a plank (−15):</span>'+[...w].map((_,k)=>'<button data-k="'+k+'" aria-label="Knock out plank over letter '+(k+1)+'"'+(G.knock.has(k)||G.done?' disabled':'')+'>'+(k+1)+'</button>').join('');}
+function gLoad(){G.low=0;G.wrong=0;G.knock=new Set();G.done=false;$('g-n').textContent=G.i+1;$('g-hist').innerHTML='';say('g','');hideRes('g');gUi();gDraw();}
+$('g-sl').addEventListener('input',e=>{if(G.done)return;const v=+e.target.value;if(v<G.low){e.target.value=G.low;say('g','The fence only goes down.');return}G.low=v;say('g','');gUi();gDraw();});
+$('g-planks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||G.done)return;const k=+b.dataset.k;if(G.knock.has(k))return;
+  if(G.knock.size>=G.words[G.i].length-1){say('g','You can\'t knock out every plank.');return}G.knock.add(k);say('g','');gUi();gDraw();});
+$('g-form').addEventListener('submit',e=>{e.preventDefault();if(G.done)return;const inp=$('g-in');const v=inp.value.trim().toUpperCase();
+  if(!v){say('g','Type a guess first.');shake(inp);return}if(!/^[A-Z]+$/.test(v)){say('g','Letters only.');shake(inp);return}
+  say('g','');inp.value='';const ch=document.createElement('span');ch.className='chip';ch.textContent=v;$('g-hist').appendChild(ch);
+  if(v===G.words[G.i]){ch.classList.add('ok');const p=gPts();G.done=true;gUi();gDraw();
+    showRes('g','Fence #'+(G.i+1)+': '+p+' points. Lowered '+G.low+'%, '+G.knock.size+' plank'+(G.knock.size===1?'':'s')+', '+G.wrong+' miss'+(G.wrong===1?'':'es')+'.\n'+'🟫'.repeat(G.knock.size)+'❌'.repeat(G.wrong)+'✅',true);}
+  else{G.wrong++;if(G.wrong>=6){G.done=true;gUi();gDraw();showRes('g','The word was '+G.words[G.i]+'. Fence #'+(G.i+1)+': 0 points',false);}else{say('g','Not it. That cost 10 points.');gUi();}}});
+$('g-in').addEventListener('input',()=>say('g',''));
+$('g-next').addEventListener('click',()=>{G.i=(G.i+1)%G.words.length;gLoad();});
+
+fLoad();gLoad();sLoad();kLoad();dLoad();rLoad();uLoad();show(location.hash.slice(1)||'fence');
+}
+</script>
+</body>
+</html>

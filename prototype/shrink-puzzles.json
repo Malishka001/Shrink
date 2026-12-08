@@ -1,0 +1,5040 @@
+{
+ "note": "Words that shrink one letter at a time down to A or I using only common English words (SCOWL size <=35). paths = number of distinct removal paths. example = one valid path.",
+ "puzzles": [
+  {
+   "word": "ABOARD",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "ABOARD",
+    "BOARD",
+    "BARD",
+    "BAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "AFLOAT",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "AFLOAT",
+    "FLOAT",
+    "FLAT",
+    "FAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "AWNING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "AWNING",
+    "AWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "BADGER",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "BADGER",
+    "BADGE",
+    "BADE",
+    "BAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "BAILED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "BAILED",
+    "BALED",
+    "BALD",
+    "BAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "BALDED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "BALDED",
+    "BALED",
+    "BALD",
+    "BAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "BALLED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "BALLED",
+    "BALED",
+    "BALD",
+    "BAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "BARBED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "BARBED",
+    "BARED",
+    "BARD",
+    "BAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "BARGED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "BARGED",
+    "BARED",
+    "BARD",
+    "BAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "BARKED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "BARKED",
+    "BARED",
+    "BARD",
+    "BAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "BARRED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "BARRED",
+    "BARED",
+    "BARD",
+    "BAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "BASEST",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "BASEST",
+    "BASES",
+    "BASS",
+    "ASS",
+    "AS",
+    "A"
+   ]
+  },
+  {
+   "word": "BATHED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "BATHED",
+    "BATHE",
+    "BATH",
+    "BAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "BAWLED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "BAWLED",
+    "BALED",
+    "BALD",
+    "BAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "BLARED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "BLARED",
+    "BARED",
+    "BARD",
+    "BAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "BOWING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "BOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "BRAINY",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "BRAINY",
+    "RAINY",
+    "RAIN",
+    "RAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "BRANDY",
+   "length": 6,
+   "paths": 10,
+   "example": [
+    "BRANDY",
+    "BANDY",
+    "BAND",
+    "AND",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "BRASSY",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "BRASSY",
+    "BRASS",
+    "BASS",
+    "ASS",
+    "AS",
+    "A"
+   ]
+  },
+  {
+   "word": "BRAWNY",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "BRAWNY",
+    "BRAWN",
+    "BRAN",
+    "RAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "BREAST",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "BREAST",
+    "BEAST",
+    "EAST",
+    "EAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "BRIDGE",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "BRIDGE",
+    "RIDGE",
+    "RIDE",
+    "RID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "BRIDLE",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "BRIDLE",
+    "BRIDE",
+    "RIDE",
+    "RID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "CANNED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "CANNED",
+    "CANED",
+    "CANE",
+    "CAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "CANOED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "CANOED",
+    "CANED",
+    "CANE",
+    "CAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "CARDED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "CARDED",
+    "CARED",
+    "CARD",
+    "CAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "CARPED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "CARPED",
+    "CARED",
+    "CARD",
+    "CAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "CARTED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "CARTED",
+    "CARED",
+    "CARD",
+    "CAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "CARVED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "CARVED",
+    "CARED",
+    "CARD",
+    "CAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "CASTER",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "CASTER",
+    "CASTE",
+    "CAST",
+    "CAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CASTLE",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "CASTLE",
+    "CASTE",
+    "CAST",
+    "CAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CAWING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "CAWING",
+    "AWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "CHASTE",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "CHASTE",
+    "HASTE",
+    "HATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CHIDED",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "CHIDED",
+    "HIDED",
+    "HIDE",
+    "HID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "CLASSY",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "CLASSY",
+    "CLASS",
+    "LASS",
+    "ASS",
+    "AS",
+    "A"
+   ]
+  },
+  {
+   "word": "COWING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "COWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "CRAFTY",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "CRAFTY",
+    "CRAFT",
+    "RAFT",
+    "RAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CRANED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "CRANED",
+    "CANED",
+    "CANE",
+    "CAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "CRANKY",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "CRANKY",
+    "CRANK",
+    "RANK",
+    "RAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "CRATED",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "CRATED",
+    "RATED",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CRATER",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "CRATER",
+    "CRATE",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CREAMY",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "CREAMY",
+    "CREAM",
+    "REAM",
+    "RAM",
+    "AM",
+    "A"
+   ]
+  },
+  {
+   "word": "CREATE",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "CREATE",
+    "CRATE",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "DARTED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "DARTED",
+    "DATED",
+    "DATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "DINNED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "DINNED",
+    "DINED",
+    "DIED",
+    "DID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "DINNER",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "DINNER",
+    "DINER",
+    "DINE",
+    "DIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "DREAMY",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "DREAMY",
+    "DREAM",
+    "REAM",
+    "RAM",
+    "AM",
+    "A"
+   ]
+  },
+  {
+   "word": "FASTED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "FASTED",
+    "FATED",
+    "FATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "FAUCET",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "FAUCET",
+    "FACET",
+    "FACT",
+    "ACT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "FINEST",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "FINEST",
+    "FINES",
+    "FINS",
+    "INS",
+    "IS",
+    "I"
+   ]
+  },
+  {
+   "word": "FINGER",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "FINGER",
+    "FINER",
+    "FINE",
+    "FIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "FLASHY",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "FLASHY",
+    "FLASH",
+    "LASH",
+    "ASH",
+    "AH",
+    "A"
+   ]
+  },
+  {
+   "word": "FRIEND",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "FRIEND",
+    "FIEND",
+    "FIND",
+    "FIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "FUSING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "FUSING",
+    "USING",
+    "SING",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "GLASSY",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "GLASSY",
+    "GLASS",
+    "LASS",
+    "ASS",
+    "AS",
+    "A"
+   ]
+  },
+  {
+   "word": "GRATED",
+   "length": 6,
+   "paths": 6,
+   "example": [
+    "GRATED",
+    "RATED",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "GRATER",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "GRATER",
+    "GRATE",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "GYRATE",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "GYRATE",
+    "GRATE",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "HAIRED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "HAIRED",
+    "HARED",
+    "HARD",
+    "HAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "HALTED",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "HALTED",
+    "HATED",
+    "HATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "HARDLY",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "HARDLY",
+    "HARDY",
+    "HARD",
+    "HAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "HARKED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "HARKED",
+    "HARED",
+    "HARD",
+    "HAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "HARMED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "HARMED",
+    "HARED",
+    "HARD",
+    "HAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "HARPED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "HARPED",
+    "HARED",
+    "HARD",
+    "HAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "HASTED",
+   "length": 6,
+   "paths": 6,
+   "example": [
+    "HASTED",
+    "HATED",
+    "HATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "HASTEN",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "HASTEN",
+    "HASTE",
+    "HATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "HATRED",
+   "length": 6,
+   "paths": 5,
+   "example": [
+    "HATRED",
+    "HARED",
+    "HARD",
+    "HAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "HATTED",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "HATTED",
+    "HATED",
+    "HATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "HEALTH",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "HEALTH",
+    "HEATH",
+    "HEAT",
+    "EAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "HEARTH",
+   "length": 6,
+   "paths": 9,
+   "example": [
+    "HEARTH",
+    "HEATH",
+    "HEAT",
+    "EAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "HEARTY",
+   "length": 6,
+   "paths": 6,
+   "example": [
+    "HEARTY",
+    "HEART",
+    "HART",
+    "ART",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "HEATED",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "HEATED",
+    "HATED",
+    "HATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "JAUNTY",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "JAUNTY",
+    "JAUNT",
+    "AUNT",
+    "ANT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "JAWING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "JAWING",
+    "AWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "LADLED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "LADLED",
+    "LADED",
+    "LADE",
+    "LAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "LANDED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "LANDED",
+    "LADED",
+    "LADE",
+    "LAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "LARDED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "LARDED",
+    "LADED",
+    "LADE",
+    "LAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "LATHED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "LATHED",
+    "LATHE",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "LATHER",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "LATHER",
+    "LATER",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "LATTER",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "LATTER",
+    "LATER",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "LAUDED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "LAUDED",
+    "LADED",
+    "LADE",
+    "LAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "LEADED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "LEADED",
+    "LADED",
+    "LADE",
+    "LAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "LEADEN",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "LEADEN",
+    "LADEN",
+    "LADE",
+    "LAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "LICKED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "LICKED",
+    "LIKED",
+    "LIED",
+    "LID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "LIMPED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "LIMPED",
+    "LIMED",
+    "LIED",
+    "LID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "LINKED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "LINKED",
+    "LIKED",
+    "LIED",
+    "LID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "LOADED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "LOADED",
+    "LADED",
+    "LADE",
+    "LAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "LOATHE",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "LOATHE",
+    "LATHE",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "LOWING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "LOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "MAINLY",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "MAINLY",
+    "MANLY",
+    "MANY",
+    "ANY",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "MALTED",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "MALTED",
+    "MATED",
+    "MATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "MANAGE",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "MANAGE",
+    "MANGE",
+    "MANE",
+    "MAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "MANGER",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "MANGER",
+    "MANGE",
+    "MANE",
+    "MAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "MANGLE",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "MANGLE",
+    "MANGE",
+    "MANE",
+    "MAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "MARSHY",
+   "length": 6,
+   "paths": 7,
+   "example": [
+    "MARSHY",
+    "MARSH",
+    "MASH",
+    "ASH",
+    "AH",
+    "A"
+   ]
+  },
+  {
+   "word": "MATTED",
+   "length": 6,
+   "paths": 6,
+   "example": [
+    "MATTED",
+    "MATED",
+    "MATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "MATTER",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "MATTER",
+    "MATTE",
+    "MATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "MAXIMA",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "MAXIMA",
+    "MAXIM",
+    "MAIM",
+    "AIM",
+    "AM",
+    "A"
+   ]
+  },
+  {
+   "word": "MOWING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "MOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "MUSING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "MUSING",
+    "USING",
+    "SING",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "ORANGE",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "ORANGE",
+    "RANGE",
+    "RANG",
+    "RAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "OWNING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "OWNING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "PAINED",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "PAINED",
+    "PINED",
+    "PINE",
+    "PIE",
+    "PI",
+    "I"
+   ]
+  },
+  {
+   "word": "PAIRED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "PAIRED",
+    "PARED",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "PALATE",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "PALATE",
+    "PLATE",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PALEST",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "PALEST",
+    "PALES",
+    "PALS",
+    "PAS",
+    "AS",
+    "A"
+   ]
+  },
+  {
+   "word": "PALLED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "PALLED",
+    "PALED",
+    "PALE",
+    "PAL",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "PALMED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "PALMED",
+    "PALED",
+    "PALE",
+    "PAL",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "PARITY",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "PARITY",
+    "PARTY",
+    "PART",
+    "ART",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PARKED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "PARKED",
+    "PARED",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "PARRED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "PARRED",
+    "PARED",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "PARSEC",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "PARSEC",
+    "PARSE",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "PARSED",
+   "length": 6,
+   "paths": 5,
+   "example": [
+    "PARSED",
+    "PARED",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "PARSER",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "PARSER",
+    "PARSE",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "PARTED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "PARTED",
+    "PARED",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "PARTLY",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "PARTLY",
+    "PARTY",
+    "PART",
+    "ART",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PASTED",
+   "length": 6,
+   "paths": 7,
+   "example": [
+    "PASTED",
+    "PASTE",
+    "PATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PASTEL",
+   "length": 6,
+   "paths": 7,
+   "example": [
+    "PASTEL",
+    "PASTE",
+    "PATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PASTRY",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "PASTRY",
+    "PASTY",
+    "PAST",
+    "PAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PATCHY",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "PATCHY",
+    "PATCH",
+    "PATH",
+    "PAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PAWING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "PAWING",
+    "AWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "PEALED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "PEALED",
+    "PALED",
+    "PALE",
+    "PAL",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "PICKED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "PICKED",
+    "PIKED",
+    "PIKE",
+    "PIE",
+    "PI",
+    "I"
+   ]
+  },
+  {
+   "word": "PILLED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "PILLED",
+    "PILED",
+    "PILE",
+    "PIE",
+    "PI",
+    "I"
+   ]
+  },
+  {
+   "word": "PINKED",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "PINKED",
+    "PIKED",
+    "PIKE",
+    "PIE",
+    "PI",
+    "I"
+   ]
+  },
+  {
+   "word": "PINNED",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "PINNED",
+    "PINED",
+    "PINE",
+    "PIE",
+    "PI",
+    "I"
+   ]
+  },
+  {
+   "word": "PIRATE",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "PIRATE",
+    "IRATE",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PLACID",
+   "length": 6,
+   "paths": 8,
+   "example": [
+    "PLACID",
+    "PLAID",
+    "LAID",
+    "AID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "PLANED",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "PLANED",
+    "PLANE",
+    "PANE",
+    "PAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "PLANET",
+   "length": 6,
+   "paths": 12,
+   "example": [
+    "PLANET",
+    "PLANT",
+    "PANT",
+    "ANT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PLATED",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "PLATED",
+    "PLATE",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PLEASE",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "PLEASE",
+    "PLEAS",
+    "PEAS",
+    "PAS",
+    "AS",
+    "A"
+   ]
+  },
+  {
+   "word": "PLIANT",
+   "length": 6,
+   "paths": 8,
+   "example": [
+    "PLIANT",
+    "PLANT",
+    "PANT",
+    "ANT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PRIDED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "PRIDED",
+    "PRIDE",
+    "RIDE",
+    "RID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "PRIEST",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "PRIEST",
+    "PRIES",
+    "PIES",
+    "PIS",
+    "IS",
+    "I"
+   ]
+  },
+  {
+   "word": "RAFTED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "RAFTED",
+    "RATED",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "RAIDED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "RAIDED",
+    "AIDED",
+    "AIDE",
+    "AID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "RAIDER",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "RAIDER",
+    "RIDER",
+    "RIDE",
+    "RID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "RANGED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "RANGED",
+    "RANGE",
+    "RANG",
+    "RAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "RANGER",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "RANGER",
+    "RANGE",
+    "RANG",
+    "RAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "RANTED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "RANTED",
+    "RATED",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "RATTED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "RATTED",
+    "RATED",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "RIDGED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "RIDGED",
+    "RIDGE",
+    "RIDE",
+    "RID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "ROWING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "ROWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SAWING",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "SAWING",
+    "AWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SCANTY",
+   "length": 6,
+   "paths": 5,
+   "example": [
+    "SCANTY",
+    "SCANT",
+    "CANT",
+    "ANT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "SCARED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "SCARED",
+    "CARED",
+    "CARD",
+    "CAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "SCREAM",
+   "length": 6,
+   "paths": 5,
+   "example": [
+    "SCREAM",
+    "CREAM",
+    "REAM",
+    "RAM",
+    "AM",
+    "A"
+   ]
+  },
+  {
+   "word": "SEWING",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "SEWING",
+    "SWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SHAMED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "SHAMED",
+    "SHAME",
+    "SHAM",
+    "HAM",
+    "AM",
+    "A"
+   ]
+  },
+  {
+   "word": "SHARED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "SHARED",
+    "HARED",
+    "HARD",
+    "HAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "SHEATH",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "SHEATH",
+    "HEATH",
+    "HEAT",
+    "EAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "SHIFTY",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "SHIFTY",
+    "SHIFT",
+    "SIFT",
+    "SIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "SHINED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "SHINED",
+    "SHINE",
+    "SINE",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SHRINE",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "SHRINE",
+    "SHINE",
+    "SINE",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SIFTED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "SIFTED",
+    "SITED",
+    "SITE",
+    "SIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "SILTED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "SILTED",
+    "SITED",
+    "SITE",
+    "SIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "SINEWY",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "SINEWY",
+    "SINEW",
+    "SINE",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SINGED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "SINGED",
+    "SINGE",
+    "SINE",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SINGER",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "SINGER",
+    "SINGE",
+    "SINE",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SINGLE",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "SINGLE",
+    "SINGE",
+    "SINE",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SITING",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "SITING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SLATED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "SLATED",
+    "SLATE",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "SOLING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "SOLING",
+    "SLING",
+    "SING",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SOWING",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "SOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SPARED",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "SPARED",
+    "PARED",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "SPARER",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "SPARER",
+    "SPARE",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "SPARSE",
+   "length": 6,
+   "paths": 15,
+   "example": [
+    "SPARSE",
+    "PARSE",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "SPIKED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "SPIKED",
+    "PIKED",
+    "PIKE",
+    "PIE",
+    "PI",
+    "I"
+   ]
+  },
+  {
+   "word": "SPITED",
+   "length": 6,
+   "paths": 5,
+   "example": [
+    "SPITED",
+    "SITED",
+    "SITE",
+    "SIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "SPLASH",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "SPLASH",
+    "SLASH",
+    "LASH",
+    "ASH",
+    "AH",
+    "A"
+   ]
+  },
+  {
+   "word": "SPLINT",
+   "length": 6,
+   "paths": 5,
+   "example": [
+    "SPLINT",
+    "SPLIT",
+    "SLIT",
+    "LIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "SPRINT",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "SPRINT",
+    "PRINT",
+    "PINT",
+    "PIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "STINGY",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "STINGY",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "STOLID",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "STOLID",
+    "SOLID",
+    "SLID",
+    "LID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "STRAIN",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "STRAIN",
+    "TRAIN",
+    "RAIN",
+    "RAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "STRAND",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "STRAND",
+    "STAND",
+    "SAND",
+    "AND",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "STRING",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "STRING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SUITED",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "SUITED",
+    "SITED",
+    "SITE",
+    "SIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "SWEATY",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "SWEATY",
+    "SWEAT",
+    "SEAT",
+    "EAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "SWITCH",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "SWITCH",
+    "WITCH",
+    "WITH",
+    "WIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "THRASH",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "THRASH",
+    "TRASH",
+    "RASH",
+    "ASH",
+    "AH",
+    "A"
+   ]
+  },
+  {
+   "word": "THREAT",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "THREAT",
+    "TREAT",
+    "TEAT",
+    "EAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "TINGED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "TINGED",
+    "TINGE",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "TINGLE",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "TINGLE",
+    "TINGE",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "TOWING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "TOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "TOYING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "TOYING",
+    "TYING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "TRASHY",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "TRASHY",
+    "TRASH",
+    "RASH",
+    "ASH",
+    "AH",
+    "A"
+   ]
+  },
+  {
+   "word": "TREATY",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "TREATY",
+    "TREAT",
+    "TEAT",
+    "EAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "TRYING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "TRYING",
+    "TYING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "TWINED",
+   "length": 6,
+   "paths": 5,
+   "example": [
+    "TWINED",
+    "WINED",
+    "WIND",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "TWINGE",
+   "length": 6,
+   "paths": 4,
+   "example": [
+    "TWINGE",
+    "TINGE",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "TWITCH",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "TWITCH",
+    "WITCH",
+    "WITH",
+    "WIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "TYPING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "TYPING",
+    "TYING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "UNITED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "UNITED",
+    "UNITE",
+    "UNIT",
+    "NIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "VOWING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "VOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "WADDED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "WADDED",
+    "WADED",
+    "WADE",
+    "WAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "WANTED",
+   "length": 6,
+   "paths": 5,
+   "example": [
+    "WANTED",
+    "WANED",
+    "WAND",
+    "AND",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "WARDED",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "WARDED",
+    "WADED",
+    "WADE",
+    "WAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "WARNED",
+   "length": 6,
+   "paths": 5,
+   "example": [
+    "WARNED",
+    "WANED",
+    "WAND",
+    "AND",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "WEANED",
+   "length": 6,
+   "paths": 5,
+   "example": [
+    "WEANED",
+    "WANED",
+    "WAND",
+    "AND",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "WHINED",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "WHINED",
+    "WINED",
+    "WIND",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "WINCED",
+   "length": 6,
+   "paths": 3,
+   "example": [
+    "WINCED",
+    "WINED",
+    "WIND",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "WINDED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "WINDED",
+    "WINED",
+    "WIND",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "WINGED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "WINGED",
+    "WINED",
+    "WIND",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "WINKED",
+   "length": 6,
+   "paths": 2,
+   "example": [
+    "WINKED",
+    "WINED",
+    "WIND",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "WIRING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "WIRING",
+    "WRING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "WOWING",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "WOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "WRITER",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "WRITER",
+    "WRITE",
+    "WRIT",
+    "WIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "WRITHE",
+   "length": 6,
+   "paths": 1,
+   "example": [
+    "WRITHE",
+    "WRITE",
+    "WRIT",
+    "WIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "ABREAST",
+   "length": 7,
+   "paths": 3,
+   "example": [
+    "ABREAST",
+    "BREAST",
+    "BEAST",
+    "EAST",
+    "EAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "ABRIDGE",
+   "length": 7,
+   "paths": 3,
+   "example": [
+    "ABRIDGE",
+    "BRIDGE",
+    "RIDGE",
+    "RIDE",
+    "RID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "AMUSING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "AMUSING",
+    "MUSING",
+    "USING",
+    "SING",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "ASHAMED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "ASHAMED",
+    "SHAMED",
+    "SHAME",
+    "SHAM",
+    "HAM",
+    "AM",
+    "A"
+   ]
+  },
+  {
+   "word": "AVOWING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "AVOWING",
+    "VOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "AWARDED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "AWARDED",
+    "WARDED",
+    "WADED",
+    "WADE",
+    "WAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "BATCHED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "BATCHED",
+    "BATHED",
+    "BATHE",
+    "BATH",
+    "BAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "BLINKED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "BLINKED",
+    "LINKED",
+    "LIKED",
+    "LIED",
+    "LID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "BLOWING",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "BLOWING",
+    "LOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "BOWLING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "BOWLING",
+    "BOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "BRAIDED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "BRAIDED",
+    "RAIDED",
+    "AIDED",
+    "AIDE",
+    "AID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "BRAWLED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "BRAWLED",
+    "BAWLED",
+    "BALED",
+    "BALD",
+    "BAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "BRIDGED",
+   "length": 7,
+   "paths": 4,
+   "example": [
+    "BRIDGED",
+    "RIDGED",
+    "RIDGE",
+    "RIDE",
+    "RID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "BRIDLED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "BRIDLED",
+    "BRIDLE",
+    "BRIDE",
+    "RIDE",
+    "RID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "CASTLED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "CASTLED",
+    "CASTLE",
+    "CASTE",
+    "CAST",
+    "CAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CHAIRED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "CHAIRED",
+    "HAIRED",
+    "HARED",
+    "HARD",
+    "HAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "CHARMED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "CHARMED",
+    "HARMED",
+    "HARED",
+    "HARD",
+    "HAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "CHARTED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "CHARTED",
+    "CARTED",
+    "CARED",
+    "CARD",
+    "CAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "CHASTEN",
+   "length": 7,
+   "paths": 7,
+   "example": [
+    "CHASTEN",
+    "HASTEN",
+    "HASTE",
+    "HATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CHASTER",
+   "length": 7,
+   "paths": 5,
+   "example": [
+    "CHASTER",
+    "CASTER",
+    "CASTE",
+    "CAST",
+    "CAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CHATTED",
+   "length": 7,
+   "paths": 3,
+   "example": [
+    "CHATTED",
+    "HATTED",
+    "HATED",
+    "HATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CHEATED",
+   "length": 7,
+   "paths": 3,
+   "example": [
+    "CHEATED",
+    "HEATED",
+    "HATED",
+    "HATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CHOWING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "CHOWING",
+    "COWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "CLATTER",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "CLATTER",
+    "LATTER",
+    "LATER",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CLAWING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "CLAWING",
+    "CAWING",
+    "AWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "CLEANSE",
+   "length": 7,
+   "paths": 3,
+   "example": [
+    "CLEANSE",
+    "CLEANS",
+    "CLANS",
+    "CANS",
+    "CAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "CLICKED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "CLICKED",
+    "LICKED",
+    "LIKED",
+    "LIED",
+    "LID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "CLINKED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "CLINKED",
+    "LINKED",
+    "LIKED",
+    "LIED",
+    "LID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "COASTER",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "COASTER",
+    "CASTER",
+    "CASTE",
+    "CAST",
+    "CAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CRAFTED",
+   "length": 7,
+   "paths": 6,
+   "example": [
+    "CRAFTED",
+    "RAFTED",
+    "RATED",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CRANKED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "CRANKED",
+    "CRANED",
+    "CANED",
+    "CANE",
+    "CAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "CREATED",
+   "length": 7,
+   "paths": 6,
+   "example": [
+    "CREATED",
+    "CRATED",
+    "RATED",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CREMATE",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "CREMATE",
+    "CREATE",
+    "CRATE",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CROWING",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "CROWING",
+    "ROWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "DAWNING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "DAWNING",
+    "AWNING",
+    "AWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "DOWNING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "DOWNING",
+    "OWNING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "DRAFTED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "DRAFTED",
+    "RAFTED",
+    "RATED",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "FAWNING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "FAWNING",
+    "AWNING",
+    "AWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "FEASTED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "FEASTED",
+    "FASTED",
+    "FATED",
+    "FATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "FLATTER",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "FLATTER",
+    "LATTER",
+    "LATER",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "FLICKED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "FLICKED",
+    "LICKED",
+    "LIKED",
+    "LIED",
+    "LID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "FLOWING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "FLOWING",
+    "LOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "FUSSING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "FUSSING",
+    "FUSING",
+    "USING",
+    "SING",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "GLOWING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "GLOWING",
+    "LOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "GOWNING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "GOWNING",
+    "OWNING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "GRAFTED",
+   "length": 7,
+   "paths": 8,
+   "example": [
+    "GRAFTED",
+    "RAFTED",
+    "RATED",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "GRANTED",
+   "length": 7,
+   "paths": 8,
+   "example": [
+    "GRANTED",
+    "RANTED",
+    "RATED",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "GREATER",
+   "length": 7,
+   "paths": 3,
+   "example": [
+    "GREATER",
+    "GRATER",
+    "GRATE",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "GROWING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "GROWING",
+    "ROWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "GYRATED",
+   "length": 7,
+   "paths": 9,
+   "example": [
+    "GYRATED",
+    "GRATED",
+    "RATED",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "HEALTHY",
+   "length": 7,
+   "paths": 3,
+   "example": [
+    "HEALTHY",
+    "HEALTH",
+    "HEATH",
+    "HEAT",
+    "EAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "LATCHED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "LATCHED",
+    "LATHED",
+    "LATHE",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "LEATHER",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "LEATHER",
+    "LATHER",
+    "LATER",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "LOATHED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "LOATHED",
+    "LATHED",
+    "LATHE",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "MANAGED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "MANAGED",
+    "MANAGE",
+    "MANGE",
+    "MANE",
+    "MAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "MANAGER",
+   "length": 7,
+   "paths": 4,
+   "example": [
+    "MANAGER",
+    "MANGER",
+    "MANGE",
+    "MANE",
+    "MAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "MANGIER",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "MANGIER",
+    "MANGER",
+    "MANGE",
+    "MANE",
+    "MAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "MANGLED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "MANGLED",
+    "MANGLE",
+    "MANGE",
+    "MANE",
+    "MAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "MAXIMAL",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "MAXIMAL",
+    "MAXIMA",
+    "MAXIM",
+    "MAIM",
+    "AIM",
+    "AM",
+    "A"
+   ]
+  },
+  {
+   "word": "MOUSING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "MOUSING",
+    "MUSING",
+    "USING",
+    "SING",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "MUSHING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "MUSHING",
+    "MUSING",
+    "USING",
+    "SING",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "MUSSING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "MUSSING",
+    "MUSING",
+    "USING",
+    "SING",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "PAINTED",
+   "length": 7,
+   "paths": 3,
+   "example": [
+    "PAINTED",
+    "PAINED",
+    "PINED",
+    "PINE",
+    "PIE",
+    "PI",
+    "I"
+   ]
+  },
+  {
+   "word": "PARTIED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "PARTIED",
+    "PARTED",
+    "PARED",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "PAWNING",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "PAWNING",
+    "AWNING",
+    "AWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "PEARLED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "PEARLED",
+    "PEALED",
+    "PALED",
+    "PALE",
+    "PAL",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "PICKLED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "PICKLED",
+    "PICKED",
+    "PIKED",
+    "PIKE",
+    "PIE",
+    "PI",
+    "I"
+   ]
+  },
+  {
+   "word": "PIRATED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "PIRATED",
+    "PIRATE",
+    "IRATE",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PLANKED",
+   "length": 7,
+   "paths": 4,
+   "example": [
+    "PLANKED",
+    "PLANED",
+    "PLANE",
+    "PANE",
+    "PAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "PLANNED",
+   "length": 7,
+   "paths": 4,
+   "example": [
+    "PLANNED",
+    "PLANED",
+    "PLANE",
+    "PANE",
+    "PAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "PLANTED",
+   "length": 7,
+   "paths": 8,
+   "example": [
+    "PLANTED",
+    "PLATED",
+    "PLATE",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PLATTER",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "PLATTER",
+    "LATTER",
+    "LATER",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PLEADED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "PLEADED",
+    "LEADED",
+    "LADED",
+    "LADE",
+    "LAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "PLEASED",
+   "length": 7,
+   "paths": 4,
+   "example": [
+    "PLEASED",
+    "PLEASE",
+    "PLEAS",
+    "PEAS",
+    "PAS",
+    "AS",
+    "A"
+   ]
+  },
+  {
+   "word": "PLEATED",
+   "length": 7,
+   "paths": 4,
+   "example": [
+    "PLEATED",
+    "PLATED",
+    "PLATE",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PRICKED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "PRICKED",
+    "PICKED",
+    "PIKED",
+    "PIKE",
+    "PIE",
+    "PI",
+    "I"
+   ]
+  },
+  {
+   "word": "RAPIDER",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "RAPIDER",
+    "RAIDER",
+    "RIDER",
+    "RIDE",
+    "RID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "RATTLED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "RATTLED",
+    "RATTED",
+    "RATED",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "SCANNED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "SCANNED",
+    "CANNED",
+    "CANED",
+    "CANE",
+    "CAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "SCARFED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "SCARFED",
+    "SCARED",
+    "CARED",
+    "CARD",
+    "CAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "SCARRED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "SCARRED",
+    "SCARED",
+    "CARED",
+    "CARD",
+    "CAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "SHAMMED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "SHAMMED",
+    "SHAMED",
+    "SHAME",
+    "SHAM",
+    "HAM",
+    "AM",
+    "A"
+   ]
+  },
+  {
+   "word": "SHARKED",
+   "length": 7,
+   "paths": 4,
+   "example": [
+    "SHARKED",
+    "HARKED",
+    "HARED",
+    "HARD",
+    "HAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "SHARPED",
+   "length": 7,
+   "paths": 4,
+   "example": [
+    "SHARPED",
+    "HARPED",
+    "HARED",
+    "HARD",
+    "HAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "SHEARED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "SHEARED",
+    "SHARED",
+    "HARED",
+    "HARD",
+    "HAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "SHEATHE",
+   "length": 7,
+   "paths": 3,
+   "example": [
+    "SHEATHE",
+    "SHEATH",
+    "HEATH",
+    "HEAT",
+    "EAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "SHIFTED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "SHIFTED",
+    "SIFTED",
+    "SITED",
+    "SITE",
+    "SIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "SHINGLE",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "SHINGLE",
+    "SINGLE",
+    "SINGE",
+    "SINE",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SHINNED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "SHINNED",
+    "SHINED",
+    "SHINE",
+    "SINE",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SHOWING",
+   "length": 7,
+   "paths": 3,
+   "example": [
+    "SHOWING",
+    "SOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SIFTING",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "SIFTING",
+    "SITING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SILTING",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "SILTING",
+    "SITING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SINGLED",
+   "length": 7,
+   "paths": 4,
+   "example": [
+    "SINGLED",
+    "SINGED",
+    "SINGE",
+    "SINE",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SITTING",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "SITTING",
+    "SITING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SKEWING",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "SKEWING",
+    "SEWING",
+    "SWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SLANTED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "SLANTED",
+    "SLATED",
+    "SLATE",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "SLEWING",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "SLEWING",
+    "SEWING",
+    "SWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SLICKED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "SLICKED",
+    "LICKED",
+    "LIKED",
+    "LIED",
+    "LID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "SLOWING",
+   "length": 7,
+   "paths": 4,
+   "example": [
+    "SLOWING",
+    "LOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SMITING",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "SMITING",
+    "SITING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SNOWING",
+   "length": 7,
+   "paths": 3,
+   "example": [
+    "SNOWING",
+    "SOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SOILING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "SOILING",
+    "SOLING",
+    "SLING",
+    "SING",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SOLOING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "SOLOING",
+    "SOLING",
+    "SLING",
+    "SING",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SOLVING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "SOLVING",
+    "SOLING",
+    "SLING",
+    "SING",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SPAREST",
+   "length": 7,
+   "paths": 15,
+   "example": [
+    "SPAREST",
+    "SPARES",
+    "PARES",
+    "PARS",
+    "PAS",
+    "AS",
+    "A"
+   ]
+  },
+  {
+   "word": "SPARKED",
+   "length": 7,
+   "paths": 5,
+   "example": [
+    "SPARKED",
+    "PARKED",
+    "PARED",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "SPARRED",
+   "length": 7,
+   "paths": 5,
+   "example": [
+    "SPARRED",
+    "PARRED",
+    "PARED",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "SPARSER",
+   "length": 7,
+   "paths": 22,
+   "example": [
+    "SPARSER",
+    "PARSER",
+    "PARSE",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "SPEARED",
+   "length": 7,
+   "paths": 4,
+   "example": [
+    "SPEARED",
+    "SPARED",
+    "PARED",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "SPEWING",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "SPEWING",
+    "SEWING",
+    "SWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SPITING",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "SPITING",
+    "SITING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SPITTED",
+   "length": 7,
+   "paths": 5,
+   "example": [
+    "SPITTED",
+    "SPITED",
+    "SITED",
+    "SITE",
+    "SIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "SPRIEST",
+   "length": 7,
+   "paths": 3,
+   "example": [
+    "SPRIEST",
+    "PRIEST",
+    "PRIES",
+    "PIES",
+    "PIS",
+    "IS",
+    "I"
+   ]
+  },
+  {
+   "word": "STARING",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "STARING",
+    "STRING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "STEWING",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "STEWING",
+    "SEWING",
+    "SWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "STILTED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "STILTED",
+    "SILTED",
+    "SITED",
+    "SITE",
+    "SIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "STINGER",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "STINGER",
+    "SINGER",
+    "SINGE",
+    "SINE",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "STORING",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "STORING",
+    "STRING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "STOWING",
+   "length": 7,
+   "paths": 4,
+   "example": [
+    "STOWING",
+    "TOWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "STRINGY",
+   "length": 7,
+   "paths": 4,
+   "example": [
+    "STRINGY",
+    "STINGY",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SUITING",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "SUITING",
+    "SITING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "TINGLED",
+   "length": 7,
+   "paths": 2,
+   "example": [
+    "TINGLED",
+    "TINGED",
+    "TINGE",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "TWINGED",
+   "length": 7,
+   "paths": 12,
+   "example": [
+    "TWINGED",
+    "WINGED",
+    "WINED",
+    "WIND",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "TWINNED",
+   "length": 7,
+   "paths": 5,
+   "example": [
+    "TWINNED",
+    "TWINED",
+    "WINED",
+    "WIND",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "WADDLED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "WADDLED",
+    "WADDED",
+    "WADED",
+    "WADE",
+    "WAD",
+    "AD",
+    "A"
+   ]
+  },
+  {
+   "word": "WINCHED",
+   "length": 7,
+   "paths": 3,
+   "example": [
+    "WINCHED",
+    "WINCED",
+    "WINED",
+    "WIND",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "WRITHED",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "WRITHED",
+    "WRITHE",
+    "WRITE",
+    "WRIT",
+    "WIT",
+    "IT",
+    "I"
+   ]
+  },
+  {
+   "word": "YAWNING",
+   "length": 7,
+   "paths": 1,
+   "example": [
+    "YAWNING",
+    "AWNING",
+    "AWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "ABRIDGED",
+   "length": 8,
+   "paths": 7,
+   "example": [
+    "ABRIDGED",
+    "BRIDGED",
+    "RIDGED",
+    "RIDGE",
+    "RIDE",
+    "RID",
+    "ID",
+    "I"
+   ]
+  },
+  {
+   "word": "CLEANSED",
+   "length": 8,
+   "paths": 3,
+   "example": [
+    "CLEANSED",
+    "CLEANSE",
+    "CLEANS",
+    "CLANS",
+    "CANS",
+    "CAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "CLEANSER",
+   "length": 8,
+   "paths": 3,
+   "example": [
+    "CLEANSER",
+    "CLEANSE",
+    "CLEANS",
+    "CLANS",
+    "CANS",
+    "CAN",
+    "AN",
+    "A"
+   ]
+  },
+  {
+   "word": "CREMATED",
+   "length": 8,
+   "paths": 8,
+   "example": [
+    "CREMATED",
+    "CREATED",
+    "CRATED",
+    "RATED",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "CROWDING",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "CROWDING",
+    "CROWING",
+    "ROWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "CROWNING",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "CROWNING",
+    "CROWING",
+    "ROWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "DROWNING",
+   "length": 8,
+   "paths": 1,
+   "example": [
+    "DROWNING",
+    "DOWNING",
+    "OWNING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "FLATTERY",
+   "length": 8,
+   "paths": 1,
+   "example": [
+    "FLATTERY",
+    "FLATTER",
+    "LATTER",
+    "LATER",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "GROWLING",
+   "length": 8,
+   "paths": 1,
+   "example": [
+    "GROWLING",
+    "GROWING",
+    "ROWING",
+    "OWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "LEATHERY",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "LEATHERY",
+    "LEATHER",
+    "LATHER",
+    "LATER",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "MOUSSING",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "MOUSSING",
+    "MUSSING",
+    "MUSING",
+    "USING",
+    "SING",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "PASTIEST",
+   "length": 8,
+   "paths": 25,
+   "example": [
+    "PASTIEST",
+    "PASTIES",
+    "PASTES",
+    "PATES",
+    "PATS",
+    "PAS",
+    "AS",
+    "A"
+   ]
+  },
+  {
+   "word": "PRATTLED",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "PRATTLED",
+    "RATTLED",
+    "RATTED",
+    "RATED",
+    "RATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "PRAWNING",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "PRAWNING",
+    "PAWNING",
+    "AWNING",
+    "AWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "PRICKLED",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "PRICKLED",
+    "PICKLED",
+    "PICKED",
+    "PIKED",
+    "PIKE",
+    "PIE",
+    "PI",
+    "I"
+   ]
+  },
+  {
+   "word": "SHEATHED",
+   "length": 8,
+   "paths": 3,
+   "example": [
+    "SHEATHED",
+    "SHEATHE",
+    "SHEATH",
+    "HEATH",
+    "HEAT",
+    "EAT",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "SHIFTING",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "SHIFTING",
+    "SIFTING",
+    "SITING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SHINGLED",
+   "length": 8,
+   "paths": 6,
+   "example": [
+    "SHINGLED",
+    "SINGLED",
+    "SINGED",
+    "SINGE",
+    "SINE",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SLITTING",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "SLITTING",
+    "SITTING",
+    "SITING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SPARKLED",
+   "length": 8,
+   "paths": 5,
+   "example": [
+    "SPARKLED",
+    "SPARKED",
+    "PARKED",
+    "PARED",
+    "PARE",
+    "PAR",
+    "PA",
+    "A"
+   ]
+  },
+  {
+   "word": "SPARSEST",
+   "length": 8,
+   "paths": 15,
+   "example": [
+    "SPARSEST",
+    "SPAREST",
+    "SPARES",
+    "PARES",
+    "PARS",
+    "PAS",
+    "AS",
+    "A"
+   ]
+  },
+  {
+   "word": "SPAWNING",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "SPAWNING",
+    "PAWNING",
+    "AWNING",
+    "AWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SPITTING",
+   "length": 8,
+   "paths": 4,
+   "example": [
+    "SPITTING",
+    "SITTING",
+    "SITING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SPLATTER",
+   "length": 8,
+   "paths": 1,
+   "example": [
+    "SPLATTER",
+    "PLATTER",
+    "LATTER",
+    "LATER",
+    "LATE",
+    "ATE",
+    "AT",
+    "A"
+   ]
+  },
+  {
+   "word": "SPOILING",
+   "length": 8,
+   "paths": 1,
+   "example": [
+    "SPOILING",
+    "SOILING",
+    "SOLING",
+    "SLING",
+    "SING",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "STARRING",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "STARRING",
+    "STARING",
+    "STRING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "STARTING",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "STARTING",
+    "STARING",
+    "STRING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "STARVING",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "STARVING",
+    "STARING",
+    "STRING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "STINGIER",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "STINGIER",
+    "STINGER",
+    "SINGER",
+    "SINGE",
+    "SINE",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "STORMING",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "STORMING",
+    "STORING",
+    "STRING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "STREWING",
+   "length": 8,
+   "paths": 2,
+   "example": [
+    "STREWING",
+    "STEWING",
+    "SEWING",
+    "SWING",
+    "WING",
+    "WIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "SPLITTING",
+   "length": 9,
+   "paths": 6,
+   "example": [
+    "SPLITTING",
+    "SLITTING",
+    "SITTING",
+    "SITING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "STARTLING",
+   "length": 9,
+   "paths": 2,
+   "example": [
+    "STARTLING",
+    "STARTING",
+    "STARING",
+    "STRING",
+    "STING",
+    "TING",
+    "TIN",
+    "IN",
+    "I"
+   ]
+  },
+  {
+   "word": "STRINGIER",
+   "length": 9,
+   "paths": 2,
+   "example": [
+    "STRINGIER",
+    "STINGIER",
+    "STINGER",
+    "SINGER",
+    "SINGE",
+    "SINE",
+    "SIN",
+    "IN",
+    "I"
+   ]
+  }
+ ]
+}
