@@ -3,8 +3,10 @@ import type { Crowd } from '../../shared/api';
 import {
   LEVEL_INDEXES,
   LEVEL_NAMES,
-  undoBucket,
-  undoLabel,
+  scoreBucket,
+  scoreLabel,
+  scoreTotal,
+  sumScores,
 } from '../../shared/game';
 import type { Game } from '../useGame';
 
@@ -35,14 +37,14 @@ const CrowdCharts = ({ crowd, mine }: CrowdChartsProps) => (
     {LEVEL_INDEXES.map((l) => {
       const counts = crowd.distribution[l];
       const max = Math.max(1, ...counts);
-      const myBucket = undoBucket(mine[l] ?? 0);
+      const myBucket = scoreBucket(mine[l] ?? 0);
       return (
         <figure key={l} className="chart" style={{ margin: 0 }}>
           <figcaption>{LEVEL_NAMES[l]}</figcaption>
           <div className="bars">
             {counts.map((count, b) => {
               const pct = (count / max) * 100;
-              const label = `${BUCKETS[b]} ${b === 1 ? 'undo' : 'undos'}: ${count} ${count === 1 ? 'player' : 'players'}${b === myBucket ? ' (you)' : ''}`;
+              const label = `${BUCKETS[b]} (undos + wrong taps): ${count} ${count === 1 ? 'player' : 'players'}${b === myBucket ? ' (you)' : ''}`;
               return (
                 <div
                   key={b}
@@ -73,13 +75,13 @@ type ResultProps = { game: Game; onBack: () => void };
 
 export const Result = ({ game, onBack }: ResultProps) => {
   const now = useNow(15_000);
-  const undos = game.progress.words.map((w) => w.undos);
-  const total = undos.reduce((a, b) => a + b, 0);
+  const totals = game.progress.words.map(scoreTotal);
+  const day = sumScores(game.progress.words);
   const { crowd } = game;
 
   return (
     <>
-      <h1 className="result-title">Today: {undoLabel(total)}</h1>
+      <h1 className="result-title">Today: {scoreLabel(day)}</h1>
 
       <div className="rows">
         {LEVEL_INDEXES.map((l) => {
@@ -89,13 +91,10 @@ export const Result = ({ game, onBack }: ResultProps) => {
             <div key={l} className="row">
               <span className="name">{LEVEL_NAMES[l]}</span>
               <span className="word">{p.word}</span>
-              <span className="score">
-                {undoLabel(w.undos)}
-                <small>
-                  {w.found.length} of {p.paths}{' '}
-                  {p.paths === 1 ? 'path' : 'paths'}
-                </small>
+              <span className="paths">
+                {w.found.length} of {p.paths} {p.paths === 1 ? 'path' : 'paths'}
               </span>
+              <span className="score">{scoreLabel(w)}</span>
             </div>
           );
         })}
@@ -104,14 +103,14 @@ export const Result = ({ game, onBack }: ResultProps) => {
       {crowd && (
         <section aria-label="Today's crowd">
           <h2 className="section-title">Today's crowd</h2>
-          <CrowdCharts crowd={crowd} mine={undos} />
+          <CrowdCharts crowd={crowd} mine={totals} />
           <div className="stats">
             <span>
               Players today <b>{crowd.players}</b>
             </span>
             {crowd.average !== null && (
               <span>
-                Average <b>{crowd.average}</b> undos
+                Average total <b>{crowd.average}</b>
               </span>
             )}
           </div>

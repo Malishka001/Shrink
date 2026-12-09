@@ -6,7 +6,7 @@ type WordmarkProps = { size: number };
 export const Wordmark = ({ size }: WordmarkProps) => {
   const style: CSSProperties & Record<'--b', string> = { '--b': `${size}px` };
   return (
-    <h1 className="wordmark" style={style} aria-label="SHRINK">
+    <h1 className="wordmark set" style={style} aria-label="SHRINK">
       {[...'SHRINK'].map((letter, i) => (
         <span key={i} className="block" aria-hidden="true">
           {letter}

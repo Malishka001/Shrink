@@ -32,3 +32,57 @@ export const HelpIcon = ({ size = 20 }: IconProps) => (
     <circle cx="8" cy="11.6" r="0.4" fill="currentColor" />
   </svg>
 );
+
+/** A brass printer's seal with a check, pressed in when a word is solved. */
+export const Seal = () => (
+  <svg
+    className="seal"
+    width="46"
+    height="46"
+    viewBox="0 0 46 46"
+    aria-hidden="true"
+  >
+    <circle
+      cx="23"
+      cy="23"
+      r="21"
+      fill="rgb(212 171 106 / 0.12)"
+      stroke="var(--brass)"
+      strokeWidth="1.5"
+    />
+    <circle
+      cx="23"
+      cy="23"
+      r="17"
+      fill="none"
+      stroke="var(--brass)"
+      strokeWidth="1"
+      strokeDasharray="1.5 2.6"
+      opacity="0.8"
+    />
+    <path
+      d="M15.5 23.5l5 5 10-11"
+      fill="none"
+      stroke="var(--brass)"
+      strokeWidth="2.25"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/** A printer's rule: two hairlines and a small diamond. */
+export const Ornament = () => (
+  <svg
+    className="ornament"
+    width="132"
+    height="10"
+    viewBox="0 0 132 10"
+    aria-hidden="true"
+  >
+    <path d="M0 5h54M78 5h54" stroke="currentColor" strokeWidth="1" />
+    <path d="M66 1l4 4-4 4-4-4z" fill="currentColor" />
+    <circle cx="57.5" cy="5" r="1.2" fill="currentColor" />
+    <circle cx="74.5" cy="5" r="1.2" fill="currentColor" />
+  </svg>
+);

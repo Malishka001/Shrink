@@ -32,6 +32,8 @@ export type Move =
       slot: number;
       off: number;
       letter: string;
+      /** This removal solved the word. */
+      final: boolean;
     }
   | { kind: 'undo'; id: number; orig: number }
   | { kind: 'nudge'; id: number; orig: number };
@@ -85,6 +87,8 @@ export const useGame = () => {
   const [toast, setToast] = useState<Toast | null>(null);
 
   const ids = useRef(0);
+  /** Last wrong tap (level, position, letter), so a repeat counts once. */
+  const lastWrong = useRef<string | null>(null);
   const nextId = () => ++ids.current;
   const showToast = useCallback((text: string) => {
     setToast({ id: ++ids.current, text });
@@ -196,8 +200,16 @@ export const useGame = () => {
     if (!dict.words.has(next)) {
       setMove({ kind: 'nudge', id: nextId(), orig });
       showToast(TOASTS.notAWord);
+      // Tapping the same bad letter again right away counts once. Only taps
+      // before the first solve count toward the score.
+      const key = `${level}:${current.removed.join(',')}:${orig}`;
+      if (!current.solved && lastWrong.current !== key) {
+        updateWord({ ...current, wrong: current.wrong + 1 });
+      }
+      lastWrong.current = key;
       return;
     }
+    lastWrong.current = null;
     const removed = [...current.removed, orig];
     setMove({
       kind: 'pluck',
@@ -206,6 +218,7 @@ export const useGame = () => {
       slot,
       off: (puzzle.word.length - remaining.length) / 2,
       letter: word[slot] ?? '',
+      final: next.length === 1,
     });
     if (next.length === 1) {
       const path = trailOf(puzzle.word, removed).join(PATH_SEPARATOR);
@@ -223,6 +236,7 @@ export const useGame = () => {
   const undo = () => {
     const orig = current.removed[current.removed.length - 1];
     if (orig === undefined || complete) return;
+    lastWrong.current = null;
     setMove({ kind: 'undo', id: nextId(), orig });
     updateWord({
       ...current,
@@ -233,12 +247,14 @@ export const useGame = () => {
   };
 
   const anotherPath = () => {
+    lastWrong.current = null;
     setMove(null);
     updateWord({ ...current, removed: [] });
   };
 
   const goLevel = (l: LevelIndex) => {
     if (!isUnlocked(progress, l)) return;
+    lastWrong.current = null;
     setMove(null);
     setToast(null);
     setLevel(l);

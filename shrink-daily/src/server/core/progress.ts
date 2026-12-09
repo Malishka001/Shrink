@@ -4,13 +4,16 @@ import {
   dayKey,
   isValidSolution,
   LEVEL_INDEXES,
-  MAX_UNDO_BUCKET,
+  MAX_BUCKET,
   PATH_SEPARATOR,
   puzzleNumber,
   puzzlesFor,
   shareLines,
+  scoreBucket,
+  scoreTotal,
   shiftDay,
-  undoBucket,
+  sumScores,
+  type Score,
 } from '../../shared/game';
 import { redisKeys, type DayProgress } from '../../shared/progress';
 import { getDictionary } from './dictionary';
@@ -36,10 +39,23 @@ const toCount = (value: string | undefined): number => {
   return Number.isFinite(n) && n > 0 ? n : 0;
 };
 
-/** Sum of the three recorded word scores, or null unless all three are done. */
+/** A recorded word score, stored as "undos:wrong". */
+const encodeScore = (s: Score): string => `${s.undos}:${s.wrong}`;
+const decodeScore = (value: string | undefined): Score => {
+  const [undos, wrong] = (value ?? '').split(':');
+  return { undos: toCount(undos), wrong: toCount(wrong) };
+};
+
+/** The three recorded word scores, or null unless all three are done. */
+const recordedScores = (record: Record<string, string>): Score[] | null =>
+  record.done === '1'
+    ? LEVEL_INDEXES.map((l) => decodeScore(record[String(l)]))
+    : null;
+
+/** Day total (undos + wrong taps), or null unless all three are done. */
 const recordedTotal = (record: Record<string, string>): number | null => {
-  if (record.done !== '1') return null;
-  return LEVEL_INDEXES.reduce<number>((sum, l) => sum + toCount(record[String(l)]), 0);
+  const scores = recordedScores(record);
+  return scores ? scoreTotal(sumScores(scores)) : null;
 };
 
 export const getRecord = async (
@@ -60,7 +76,7 @@ export const getCrowd = async (
     player ? getRecord(day, player) : null,
   ]);
   const bars = (hash: Record<string, string> | undefined): number[] =>
-    Array.from({ length: MAX_UNDO_BUCKET + 1 }, (_, b) =>
+    Array.from({ length: MAX_BUCKET + 1 }, (_, b) =>
       toCount(hash?.[String(b)])
     );
 
@@ -153,15 +169,15 @@ export const saveProgress = async (progress: DayProgress): Promise<void> => {
   for (const level of LEVEL_INDEXES) {
     const word = progress.words[level];
     if (!word.solved) break;
-    // First write wins: later undos or extra paths never change the score.
+    // First write wins: later undos, wrong taps or extra paths never change the score.
     const added = await redis.hSetNX(
       recordKey,
       String(level),
-      String(word.undos)
+      encodeScore(word)
     );
     if (added) {
       const distKey = redisKeys.distribution(day, level);
-      await redis.hIncrBy(distKey, String(undoBucket(word.undos)), 1);
+      await redis.hIncrBy(distKey, String(scoreBucket(scoreTotal(word))), 1);
       await touch(distKey);
     }
   }
@@ -188,11 +204,11 @@ export const resetTodayProgress = async (userId: string): Promise<string> => {
   const record = await redis.hGetAll(recordKey);
 
   for (const level of LEVEL_INDEXES) {
-    const undos = record[String(level)];
-    if (undos === undefined) continue;
+    const value = record[String(level)];
+    if (value === undefined) continue;
     await redis.hIncrBy(
       redisKeys.distribution(day, level),
-      String(undoBucket(toCount(undos))),
+      String(scoreBucket(scoreTotal(decodeScore(value)))),
       -1
     );
   }
@@ -215,7 +231,8 @@ export const shareToComments = async (): Promise<ShareResponse> => {
   const day = dayKey();
   const recordKey = redisKeys.record(day, userId);
   const record = await redis.hGetAll(recordKey);
-  if (recordedTotal(record) === null) {
+  const scores = recordedScores(record);
+  if (!scores) {
     return {
       type: 'share',
       status: 'error',
@@ -226,9 +243,8 @@ export const shareToComments = async (): Promise<ShareResponse> => {
     return { type: 'share', status: 'already' };
   }
 
-  const undos = LEVEL_INDEXES.map((l) => toCount(record[String(l)]));
   // Two trailing spaces make a Markdown line break.
-  const text = shareLines(puzzleNumber(day), undos).join('  \n');
+  const text = shareLines(puzzleNumber(day), scores).join('  \n');
   try {
     await reddit.submitComment({ id: postId, text, runAs: 'USER' });
     return { type: 'share', status: 'posted' };

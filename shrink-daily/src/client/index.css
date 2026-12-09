@@ -270,7 +270,7 @@ button:focus-visible {
     )
     0;
   transition:
-    translate 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 240ms cubic-bezier(0.3, 1.3, 0.5, 1),
     opacity 200ms;
 }
 
@@ -417,6 +417,7 @@ button:focus-visible {
 
 .panel h2 {
   margin: 0;
+  text-wrap: balance;
   font-family: var(--serif);
   font-weight: 700;
   font-size: 22px;
@@ -560,9 +561,11 @@ button:focus-visible {
   margin: 6px 0 14px;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 30px;
-  line-height: 1.1;
+  font-size: 25px;
+  line-height: 1.15;
   text-align: center;
+  text-wrap: balance;
+  animation: press 320ms ease-out;
 }
 
 .rows {
@@ -578,6 +581,7 @@ button:focus-visible {
   grid-template-columns: 64px 1fr auto;
   align-items: baseline;
   gap: 10px;
+  row-gap: 2px;
   padding: 11px 14px;
   background: rgb(36 24 16 / 0.85);
 }
@@ -594,15 +598,16 @@ button:focus-visible {
   text-transform: uppercase;
 }
 
-.row .score {
+.row .paths {
   text-align: right;
+  color: var(--faint);
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
-.row .score small {
-  display: block;
-  color: var(--faint);
-  font-size: 12px;
+.row .score {
+  grid-column: 2 / -1;
+  font-variant-numeric: tabular-nums;
 }
 
 .section-title {
@@ -759,4 +764,145 @@ button:focus-visible {
   justify-content: center;
   pointer-events: none;
   z-index: 5;
+}
+
+/* --- Personality: small, quick, letterpress-flavoured motion ------------------- */
+
+/* Title: the blocks are set into the line one by one. */
+.wordmark.set .block {
+  animation: set-block 380ms cubic-bezier(0.3, 1.25, 0.5, 1) backwards;
+}
+.wordmark.set .block:nth-child(2) {
+  animation-delay: 50ms;
+}
+.wordmark.set .block:nth-child(3) {
+  animation-delay: 100ms;
+}
+.wordmark.set .block:nth-child(4) {
+  animation-delay: 150ms;
+}
+.wordmark.set .block:nth-child(5) {
+  animation-delay: 200ms;
+}
+.wordmark.set .block:nth-child(6) {
+  animation-delay: 250ms;
+}
+
+@keyframes set-block {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+.ornament {
+  color: var(--faint);
+  margin-top: 4px;
+}
+
+/* Trail: the newest word is pressed in like a fresh impression. */
+.trail .now {
+  display: inline-block;
+  animation: press 260ms ease-out;
+}
+
+@keyframes press {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+/* Score: a small pop when undos or wrong taps change. */
+.count.pop {
+  display: inline-block;
+  animation: pop 240ms ease-out;
+}
+
+@keyframes pop {
+  40% {
+    transform: scale(1.08);
+    color: var(--cream);
+  }
+}
+
+/* Solved: the tray warms up and a brass ring spreads from the last block. */
+.tray.solved {
+  animation: warm 900ms ease-out;
+}
+
+@keyframes warm {
+  30% {
+    box-shadow:
+      inset 0 3px 10px rgb(0 0 0 / 0.7),
+      inset 0 0 0 1px rgb(212 171 106 / 0.5),
+      0 0 22px rgb(212 171 106 / 0.18);
+  }
+}
+
+.tray.solved .tile:not(.leaving)::after {
+  content:;
+  position: absolute;
+  inset: -3px;
+  border-radius: 5px;
+  box-shadow: 0 0 0 2px var(--brass);
+  opacity: 0;
+  pointer-events: none;
+  animation: ring 850ms ease-out 80ms;
+}
+
+@keyframes ring {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+/* The seal is pressed onto the panel. */
+.seal {
+  display: block;
+  margin: 0 auto 8px;
+  animation: stamp 340ms cubic-bezier(0.3, 1.4, 0.5, 1) 120ms backwards;
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* How to play: SPRING → SPRIG → PRIG → PIG → PI → I. */
+.example {
+  display: flex;
+  justify-content: center;
+  height: 34px;
+  margin: 0 0 18px;
+}
+
+.example .mini {
+  width: 26px;
+  height: 30px;
+  margin: 0 2px;
+  font-size: 17px;
+  overflow: hidden;
+  transition:
+    opacity 300ms ease,
+    width 260ms ease 280ms,
+    margin 260ms ease 280ms;
+}
+
+.example .mini.fading {
+  opacity: 0;
+}
+
+.example .mini.out {
+  opacity: 0;
+  width: 0;
+  margin: 0;
+  box-shadow: none;
 }

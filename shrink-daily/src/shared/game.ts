@@ -4,7 +4,6 @@ export const LEVEL_NAMES = ['Easy', 'Medium', 'Hard'] as const;
 export type LevelIndex = 0 | 1 | 2;
 export const LEVEL_INDEXES: readonly LevelIndex[] = [0, 1, 2];
 
-
 /** Puzzle #1 is this UTC day. */
 const EPOCH_DAY = '2026-12-01';
 const DAY_MS = 86_400_000;
@@ -44,25 +43,43 @@ export const puzzlesFor = (day: string): readonly [Puzzle, Puzzle, Puzzle] => {
   return [pick(EASY), pick(MEDIUM), pick(HARD)];
 };
 
-export const MAX_UNDO_BUCKET = 5;
-/** Distribution bucket for a word's undo count: 0–4, then 5+. */
-export const undoBucket = (undos: number): number =>
-  Math.min(Math.max(0, undos), MAX_UNDO_BUCKET);
+/** One word's score: undos and wrong taps before its first solve. */
+export type Score = { undos: number; wrong: number };
+
+export const scoreTotal = (s: Score): number => s.undos + s.wrong;
+
+export const sumScores = (scores: readonly Score[]): Score =>
+  scores.reduce(
+    (a, s) => ({ undos: a.undos + s.undos, wrong: a.wrong + s.wrong }),
+    { undos: 0, wrong: 0 }
+  );
+
+export const MAX_BUCKET = 5;
+/** Crowd bucket for a word's total (undos + wrong taps): 0–4, then 5+. */
+export const scoreBucket = (total: number): number =>
+  Math.min(Math.max(0, total), MAX_BUCKET);
 
 export const undoLabel = (n: number): string =>
   `${n} ${n === 1 ? 'undo' : 'undos'}`;
 
+export const wrongLabel = (n: number): string =>
+  `${n} ${n === 1 ? 'wrong tap' : 'wrong taps'}`;
+
+/** "2 undos · 3 wrong taps" */
+export const scoreLabel = (s: Score): string =>
+  `${undoLabel(s.undos)} · ${wrongLabel(s.wrong)}`;
+
 /** Share text: two lines, no answers. Rendered with a Markdown line break. */
 export const shareLines = (
   number: number,
-  undos: readonly number[]
-): [string, string] => {
-  const total = undos.reduce((a, b) => a + b, 0);
-  return [
-    `Shrink #${number} · ${undoLabel(total)}`,
-    LEVEL_NAMES.map((name, i) => `${name} ${undos[i] ?? 0}`).join(' · '),
-  ];
-};
+  scores: readonly Score[]
+): [string, string] => [
+  `Shrink #${number} · ${scoreLabel(sumScores(scores))}`,
+  LEVEL_NAMES.map((name, i) => {
+    const s = scores[i] ?? { undos: 0, wrong: 0 };
+    return `${name} ${s.undos}·${s.wrong}`;
+  }).join(' · '),
+];
 
 // --- Words -------------------------------------------------------------------
 

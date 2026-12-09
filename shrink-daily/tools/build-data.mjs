@@ -2,79 +2,86 @@
 //
 //   npm run data
 //
-// Inputs:  data/shrink-puzzles.json, wordlist-english (SCOWL sizes 10, 20, 35)
-// Outputs: src/shared/data/words-<n>.ts  (one packed string per word length)
-//          src/shared/data/schedule.ts   (puzzle order for Easy/Medium/Hard)
+// Inputs (devDependencies, pinned):
+//   word-list         the valid-word dictionary (every word a player may make)
+//   wordlist-english  SCOWL sizes 10, 20, 35: which words are common enough
+//                     to be a puzzle's start word
+// Outputs:
+//   src/shared/data/words-<n>.ts  one packed string per word length (2–7),
+//                                 lazy-loaded by the client per length
+//   src/shared/data/schedule.ts   puzzle order for Easy (6), Medium (7), Hard (8)
 //
-// It also re-counts every puzzle's paths with the generated dictionary and
-// fails if any count differs from the JSON, so the game and the puzzles can
-// never disagree about which words are valid.
+// Rules:
+//   - Valid words: every lowercase a–z word in word-list with 2+ letters, plus
+//     "a" and "i" as the only one-letter words.
+//   - Puzzles: common words (SCOWL <= 35) that are also in the dictionary,
+//     6–8 letters, not ending in "s", that can shrink one letter at a time to
+//     A or I through valid words.
+//   - paths = number of distinct word sequences from the start word to A or I.
+//
+// The output depends only on the pinned packages and the seeds below, so
+// running it again gives identical files.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import wordListPath from 'word-list';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(join(root, 'package.json'));
 const outDir = join(root, 'src', 'shared', 'data');
 
-const SIZES = [10, 20, 35];
+const COMMON_SIZES = [10, 20, 35];
 const MAX_LEN = 7; // the longest puzzle is 8 letters, so moves need words up to 7
 const LEVELS = [
-  { name: 'EASY', length: 6 },
-  { name: 'MEDIUM', length: 7 },
-  { name: 'HARD', length: 8 },
+  { name: 'EASY', length: 6, seed: 20261201 },
+  { name: 'MEDIUM', length: 7, seed: 20261202 },
+  { name: 'HARD', length: 8, seed: 20261203 },
 ];
 
 // --- Dictionary -------------------------------------------------------------
 
-const words = new Set(['a', 'i']);
-for (const size of SIZES) {
+const ONE_LETTER = ['a', 'i'];
+const words = new Set(ONE_LETTER);
+for (const line of readFileSync(wordListPath, 'utf8').split('\n')) {
+  const w = line.trim();
+  if (/^[a-z]{2,}$/.test(w)) words.add(w);
+}
+
+const common = new Set();
+for (const size of COMMON_SIZES) {
   for (const w of require(`wordlist-english/english-words-${size}.json`)) {
-    // Lowercase a–z only (drops proper nouns, accents, "OK"); one-letter
-    // entries other than a and i (e.g. "m") are excluded.
-    if (/^[a-z]{2,}$/.test(w)) words.add(w);
+    if (/^[a-z]+$/.test(w)) common.add(w);
   }
 }
+
+// --- Paths ------------------------------------------------------------------
 
 const removeAt = (w, i) => w.slice(0, i) + w.slice(i + 1);
-const children = (w) => {
-  const out = new Set();
-  for (let i = 0; i < w.length; i++) {
-    const n = removeAt(w, i);
-    if (words.has(n)) out.add(n);
-  }
-  return [...out];
-};
 const memo = new Map();
 const countPaths = (w) => {
-  if (w.length === 1) return 1;
+  if (w.length === 1) return ONE_LETTER.includes(w) ? 1 : 0;
   if (memo.has(w)) return memo.get(w);
-  const n = children(w).reduce((sum, c) => sum + countPaths(c), 0);
-  memo.set(w, n);
-  return n;
+  const next = new Set();
+  for (let i = 0; i < w.length; i++) {
+    const n = removeAt(w, i);
+    if (words.has(n)) next.add(n);
+  }
+  let total = 0;
+  for (const n of next) total += countPaths(n);
+  memo.set(w, total);
+  return total;
 };
 
-// --- Verify puzzles -----------------------------------------------------------
+const puzzlesOfLength = (length) =>
+  [...common]
+    .filter((w) => w.length === length && !w.endsWith('s') && words.has(w))
+    .sort()
+    .map((word) => ({ word, paths: countPaths(word) }))
+    .filter((p) => p.paths > 0);
 
-const { puzzles } = JSON.parse(
-  readFileSync(join(root, 'data', 'shrink-puzzles.json'), 'utf8')
-);
-const mismatches = puzzles.filter(
-  (p) => countPaths(p.word.toLowerCase()) !== p.paths
-);
-if (mismatches.length > 0) {
-  console.error(
-    'Path counts differ from shrink-puzzles.json:',
-    mismatches.map(
-      (p) => `${p.word} ${countPaths(p.word.toLowerCase())}/${p.paths}`
-    )
-  );
-  process.exit(1);
-}
-
-// --- Schedule ------------------------------------------------------------------
+// --- Schedule ---------------------------------------------------------------
 
 // Seeded PRNG so the order is stable across runs.
 const mulberry32 = (seed) => () => {
@@ -93,25 +100,28 @@ const shuffle = (list, rand) => {
   return a;
 };
 
-// Fewer paths = harder. Tiers: 1 path, 2–3 paths, 4+ paths.
-const tierOf = (paths) => (paths === 1 ? 0 : paths <= 3 ? 1 : 2);
+// Fewer paths = harder. Each list is split into thirds by path count
+// (harder, middle, easier), so the mix holds across the whole list.
+const tiersOf = (list) => {
+  const sorted = [...list].sort(
+    (a, b) => a.paths - b.paths || a.word.localeCompare(b.word)
+  );
+  const third = Math.ceil(sorted.length / 3);
+  return [0, 1, 2].map((t) => sorted.slice(t * third, (t + 1) * third));
+};
 
 // Greedy order: each day takes from the tier with the most puzzles left,
 // never the same tier as the previous day while another tier has some left.
+// Within a tier the order is a seeded shuffle. No puzzle repeats.
 const order = (list, seed) => {
   const rand = mulberry32(seed);
-  const tiers = [0, 1, 2].map((t) =>
-    shuffle(
-      list.filter((p) => tierOf(p.paths) === t),
-      rand
-    )
-  );
+  const tiers = tiersOf(list).map((tier) => shuffle(tier, rand));
   const out = [];
   let last = -1;
   while (out.length < list.length) {
     const candidates = [0, 1, 2]
       .filter((t) => tiers[t].length > 0)
-      .sort((a, b) => tiers[b].length - tiers[a].length);
+      .sort((a, b) => tiers[b].length - tiers[a].length || a - b);
     const pick = candidates.find((t) => t !== last) ?? candidates[0];
     out.push(tiers[pick].shift());
     last = pick;
@@ -119,7 +129,7 @@ const order = (list, seed) => {
   return out;
 };
 
-// --- Write -----------------------------------------------------------------------
+// --- Write ------------------------------------------------------------------
 
 mkdirSync(outDir, { recursive: true });
 const header = '// Generated by tools/build-data.mjs. Do not edit.\n';
@@ -137,18 +147,14 @@ for (let n = 2; n <= MAX_LEN; n++) {
 
 let schedule = `${header}// [word, paths] in play order. Day #1 is the first entry of each list.\n`;
 schedule += 'export type ScheduledPuzzle = readonly [string, number];\n';
-LEVELS.forEach(({ name, length }, i) => {
-  const list = order(
-    puzzles.filter((p) => p.length === length),
-    20261201 + i
-  );
-  const body = list
-    .map((p) => `  ['${p.word.toLowerCase()}', ${p.paths}],`)
-    .join('\n');
+for (const { name, length, seed } of LEVELS) {
+  const list = order(puzzlesOfLength(length), seed);
+  const body = list.map((p) => `  ['${p.word}', ${p.paths}],`).join('\n');
   schedule += `\nexport const ${name}: readonly ScheduledPuzzle[] = [\n${body}\n];\n`;
-  console.log(`${name}: ${list.length} puzzles (${length} letters)`);
-});
+  const paths = list.map((p) => p.paths).sort((a, b) => a - b);
+  console.log(
+    `${name}: ${list.length} puzzles (${length} letters), paths ${paths[0]}–${paths[paths.length - 1]}`
+  );
+}
 writeFileSync(join(outDir, 'schedule.ts'), schedule);
-console.log(
-  `Dictionary: ${words.size} words; all ${puzzles.length} puzzle path counts verified.`
-);
+console.log(`Dictionary: ${words.size} words.`);

@@ -10,14 +10,14 @@ export const redisKeys = {
     `${REDIS_PREFIX}:progress:${day}:${userId}`,
   /** Bumped by "Reset my Shrink progress"; clients then clear today locally. */
   resetEpoch: (userId: string) => `${REDIS_PREFIX}:reset-epoch:${userId}`,
-  /** Hash of a player's recorded results: "0" | "1" | "2" -> undos, "done", "shared". */
+  /** Hash of a player's recorded results: "0" | "1" | "2" -> "undos:wrong", "done", "shared". */
   record: (day: string, playerId: string) =>
-    `${REDIS_PREFIX}:record:${day}:${playerId}`,
+    `${REDIS_PREFIX}:record2:${day}:${playerId}`,
   /** Hash of undo bucket ("0".."5") -> players, per word. */
   distribution: (day: string, level: number) =>
-    `${REDIS_PREFIX}:dist:${day}:${level}`,
-  /** Hash of day total undos -> players who finished all three. */
-  totals: (day: string) => `${REDIS_PREFIX}:totals:${day}`,
+    `${REDIS_PREFIX}:dist2:${day}:${level}`,
+  /** Hash of day total (undos + wrong taps) -> players who finished all three. */
+  totals: (day: string) => `${REDIS_PREFIX}:totals2:${day}`,
   /** Hash { last: day, count } for a user's daily streak. */
   streak: (userId: string) => `${REDIS_PREFIX}:streak:${userId}`,
   /** Set once per day by the scheduler so a retry can't post twice. */
@@ -29,6 +29,8 @@ export type WordProgress = {
   removed: number[];
   /** Undos made before the first solve. This is the word's score. */
   undos: number;
+  /** Taps that left no real word, before the first solve (repeats of the same letter count once). */
+  wrong: number;
   solved: boolean;
   /** Distinct solved paths, each as words joined by ">". The first is the scored one. */
   found: string[];
@@ -42,6 +44,7 @@ export type DayProgress = {
 export const emptyWord = (): WordProgress => ({
   removed: [],
   undos: 0,
+  wrong: 0,
   solved: false,
   found: [],
 });
@@ -55,11 +58,14 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const MAX_UNDOS = 100_000;
-const MAX_FOUND = 64;
+// Above the most paths any puzzle has (148), so a full collection always fits.
+const MAX_FOUND = 256;
 
 const parseWord = (value: unknown, length: number): WordProgress | null => {
   if (!isRecord(value)) return null;
   const { removed, undos, solved, found } = value;
+  // Saves from before wrong taps were tracked have none.
+  const wrong = value.wrong ?? 0;
   if (!Array.isArray(removed) || removed.length >= length) return null;
   const indexes: number[] = [];
   for (const i of removed) {
@@ -69,6 +75,8 @@ const parseWord = (value: unknown, length: number): WordProgress | null => {
   }
   if (typeof undos !== 'number' || !Number.isInteger(undos)) return null;
   if (undos < 0 || undos > MAX_UNDOS) return null;
+  if (typeof wrong !== 'number' || !Number.isInteger(wrong)) return null;
+  if (wrong < 0 || wrong > MAX_UNDOS) return null;
   if (typeof solved !== 'boolean') return null;
   if (!Array.isArray(found) || found.length > MAX_FOUND) return null;
   const paths: string[] = [];
@@ -77,7 +85,7 @@ const parseWord = (value: unknown, length: number): WordProgress | null => {
     if (!paths.includes(p)) paths.push(p);
   }
   if (solved !== paths.length > 0) return null;
-  return { removed: indexes, undos, solved, found: paths };
+  return { removed: indexes, undos, wrong, solved, found: paths };
 };
 
 /**

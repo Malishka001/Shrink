@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
-import { LEVEL_INDEXES, LEVEL_NAMES, undoLabel } from '../../shared/game';
-import { CheckIcon, LockIcon } from '../components/Icons';
+import { LEVEL_INDEXES, LEVEL_NAMES, scoreLabel } from '../../shared/game';
+import { CheckIcon, LockIcon, Seal } from '../components/Icons';
 import { Tray } from '../components/Tray';
 import type { Game } from '../useGame';
 
@@ -36,9 +36,7 @@ export const Play = ({ game, onResult }: PlayProps) => {
               <small>
                 {!unlocked && <LockIcon />}
                 {word.solved && <CheckIcon />}
-                {word.solved
-                  ? undoLabel(word.undos)
-                  : `${p.word.length} letters`}
+                {word.solved ? 'Solved' : `${p.word.length} letters`}
               </small>
             </button>
           );
@@ -55,6 +53,7 @@ export const Play = ({ game, onResult }: PlayProps) => {
             )}
           </div>
           <Tray
+            solved={complete}
             start={puzzle.word}
             remaining={game.remaining}
             move={game.move}
@@ -82,7 +81,8 @@ export const Play = ({ game, onResult }: PlayProps) => {
 
         {complete ? (
           <div className="panel">
-            <h2>Solved with {undoLabel(current.undos)}</h2>
+            <Seal />
+            <h2>Solved with {scoreLabel(current)}</h2>
             <p>{pathsLabel(current.found.length, puzzle.paths)}</p>
             <div className="actions">
               {nextLevel !== undefined ? (
@@ -115,11 +115,19 @@ export const Play = ({ game, onResult }: PlayProps) => {
           </div>
         ) : (
           <div className="controls">
-            <span className="count">
-              {current.solved
-                ? `Another path · ${current.found.length} of ${puzzle.paths} found`
-                : undoLabel(current.undos)}
-            </span>
+            {current.solved ? (
+              <span className="count">
+                Another path · {current.found.length} of {puzzle.paths} found
+              </span>
+            ) : (
+              // Re-keyed on every change so the score gives a small pop.
+              <span
+                key={`${current.undos}-${current.wrong}`}
+                className="count pop"
+              >
+                {scoreLabel(current)}
+              </span>
+            )}
             <button
               type="button"
               className={`btn${deadEnd ? ' btn-primary' : ''}`}

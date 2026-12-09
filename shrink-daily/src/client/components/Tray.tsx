@@ -2,6 +2,8 @@ import { useLayoutEffect, useRef, type CSSProperties } from 'react';
 import type { Move } from '../useGame';
 
 type TrayProps = {
+  /** Only one letter is left: the word is solved. */
+  solved: boolean;
   start: string;
   remaining: readonly number[];
   move: Move | null;
@@ -22,6 +24,7 @@ const prefersReducedMotion = () =>
 
 /** The type tray: one wooden block per remaining letter. */
 export const Tray = ({
+  solved,
   start,
   remaining,
   move,
@@ -38,15 +41,17 @@ export const Tray = ({
     const el = tiles.current.get(move.orig);
     if (!el) return;
     if (move.kind === 'nudge') {
-      // Lifts a little and drops back: that letter can't come out.
+      // Wrong tap: the block rattles in its slot and darkens for a moment.
       el.animate(
         [
-          { transform: 'none' },
-          { transform: 'translateY(-6px)' },
-          { transform: 'translateY(1px)' },
-          { transform: 'none' },
+          { transform: 'none', filter: 'none' },
+          { transform: 'translate(-4px, -2px)', filter: 'brightness(0.82)' },
+          { transform: 'translate(4px, 0)', filter: 'brightness(0.82)' },
+          { transform: 'translate(-3px, 0)' },
+          { transform: 'translate(2px, 0)' },
+          { transform: 'none', filter: 'none' },
         ],
-        { duration: 220, easing: 'ease-out' }
+        { duration: 280, easing: 'ease-out' }
       );
     } else {
       // Undo: the block drops back into its slot.
@@ -66,7 +71,7 @@ export const Tray = ({
   };
 
   return (
-    <div className="tray">
+    <div className={`tray${solved ? ' solved' : ''}`}>
       <div
         className={`rail${deadEnd ? ' dead' : ''}`}
         style={railStyle}

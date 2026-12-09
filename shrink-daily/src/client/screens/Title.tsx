@@ -1,3 +1,4 @@
+import { Ornament } from '../components/Icons';
 import { Wordmark } from '../components/Wordmark';
 
 type TitleProps = {
@@ -11,7 +12,8 @@ export const Title = ({ dateLine, ready, onPlay, onHowTo }: TitleProps) => (
   <main className="screen">
     <div className="center-stack">
       <Wordmark size={44} />
-      <p className="meta" style={{ margin: '4px 0 18px', fontSize: 14 }}>
+      <Ornament />
+      <p className="meta" style={{ margin: '0 0 18px', fontSize: 14 }}>
         {dateLine}
       </p>
       <button
