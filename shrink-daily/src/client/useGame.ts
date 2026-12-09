@@ -7,8 +7,10 @@ import {
   LEVEL_INDEXES,
   neededLengths,
   PATH_SEPARATOR,
+  puzzleNumber,
   puzzlesFor,
   removeAt,
+  shareLines,
   trailOf,
   wordAfter,
   type LevelIndex,
@@ -260,6 +262,16 @@ export const useGame = () => {
     setLevel(l);
   };
 
+  const copyResult = async () => {
+    const text = shareLines(puzzleNumber(day), progress.words).join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied');
+    } catch {
+      showToast('Could not copy');
+    }
+  };
+
   const share = async (event: MouseEvent) => {
     if (sharing || shared) return;
     const allowed = await canRunAsUser(event).catch(() => false);
@@ -302,6 +314,8 @@ export const useGame = () => {
     trail: trailOf(puzzle.word, current.removed),
     isUnlocked: (l: LevelIndex) => isUnlocked(progress, l),
     clearToast: () => setToast(null),
+    copyResult,
+    reload: load,
     pluck,
     undo,
     anotherPath,

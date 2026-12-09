@@ -86,3 +86,9 @@ export const Ornament = () => (
     <circle cx="74.5" cy="5" r="1.2" fill="currentColor" />
   </svg>
 );
+
+export const ExpandIcon = ({ size = 18 }: IconProps) => (
+  <svg {...base(size)}>
+    <path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9" />
+  </svg>
+);

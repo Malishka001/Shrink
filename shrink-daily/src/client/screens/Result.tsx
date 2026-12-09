@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import type { Crowd } from '../../shared/api';
 import {
   LEVEL_INDEXES,
@@ -32,7 +32,7 @@ const useNow = (intervalMs: number) => {
 
 type CrowdChartsProps = { crowd: Crowd; mine: readonly number[] };
 
-const CrowdCharts = ({ crowd, mine }: CrowdChartsProps) => (
+export const CrowdCharts = ({ crowd, mine }: CrowdChartsProps) => (
   <div className="charts">
     {LEVEL_INDEXES.map((l) => {
       const counts = crowd.distribution[l];
@@ -71,13 +71,16 @@ const CrowdCharts = ({ crowd, mine }: CrowdChartsProps) => (
   </div>
 );
 
-type ResultProps = { game: Game; onBack: () => void };
+type ResultProps = {
+  game: Game;
+  onBack: () => void;
+  onCrowd: (event: MouseEvent) => void;
+};
 
-export const Result = ({ game, onBack }: ResultProps) => {
+/** The day's result, compact enough for an inline post (360×512). */
+export const Result = ({ game, onBack, onCrowd }: ResultProps) => {
   const now = useNow(15_000);
-  const totals = game.progress.words.map(scoreTotal);
   const day = sumScores(game.progress.words);
-  const { crowd } = game;
 
   return (
     <>
@@ -86,23 +89,76 @@ export const Result = ({ game, onBack }: ResultProps) => {
       <div className="rows">
         {LEVEL_INDEXES.map((l) => {
           const w = game.progress.words[l];
-          const p = game.puzzles[l];
           return (
             <div key={l} className="row">
               <span className="name">{LEVEL_NAMES[l]}</span>
-              <span className="word">{p.word}</span>
-              <span className="paths">
-                {w.found.length} of {p.paths} {p.paths === 1 ? 'path' : 'paths'}
+              <span className="score">
+                {w.undos} · {w.wrong}
               </span>
-              <span className="score">{scoreLabel(w)}</span>
             </div>
           );
         })}
       </div>
+      <p className="row-key">undos · wrong taps</p>
 
-      {crowd && (
+      <div className={`result-actions${game.loggedIn ? ' two' : ''}`}>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => void game.copyResult()}
+        >
+          Copy result
+        </button>
+        {game.loggedIn && (
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={game.shared || game.sharing}
+            onClick={(e: ReactMouseEvent<HTMLButtonElement>) =>
+              void game.share(e.nativeEvent)
+            }
+          >
+            {game.shared ? 'Shared' : 'Share in comments'}
+          </button>
+        )}
+      </div>
+      <button
+        type="button"
+        className="btn btn-wide-full"
+        onClick={(e: ReactMouseEvent<HTMLButtonElement>) =>
+          onCrowd(e.nativeEvent)
+        }
+      >
+        See today's crowd
+      </button>
+      <button type="button" className="btn btn-quiet" onClick={onBack}>
+        Back to words
+      </button>
+
+      <p className="countdown">Next words in {untilNextDay(now)}</p>
+
+      <div className="toast-fixed" aria-live="polite">
+        {game.toast && (
+          <div key={game.toast.id} className="toast">
+            {game.toast.text}
+          </div>
+        )}
+      </div>
+    </>
+  );
+};
+
+type CrowdScreenProps = { game: Game; onBack: () => void };
+
+/** Today's crowd: full per-word charts. Opened in the expanded view. */
+export const CrowdScreen = ({ game, onBack }: CrowdScreenProps) => {
+  const { crowd } = game;
+  const totals = game.progress.words.map(scoreTotal);
+  return (
+    <>
+      <h1 className="result-title">Today's crowd</h1>
+      {crowd ? (
         <section aria-label="Today's crowd">
-          <h2 className="section-title">Today's crowd</h2>
           <CrowdCharts crowd={crowd} mine={totals} />
           <div className="stats">
             <span>
@@ -118,34 +174,13 @@ export const Result = ({ game, onBack }: ResultProps) => {
             <p className="better">Better than {crowd.betterThan}% of players</p>
           )}
         </section>
+      ) : (
+        <p className="countdown">No crowd data yet.</p>
       )}
-
       <div className="result-actions">
-        {game.loggedIn && (
-          <button
-            type="button"
-            className="btn btn-primary"
-            disabled={game.shared || game.sharing}
-            onClick={(e: MouseEvent<HTMLButtonElement>) =>
-              void game.share(e.nativeEvent)
-            }
-          >
-            {game.shared ? 'Shared in comments' : 'Share in comments'}
-          </button>
-        )}
         <button type="button" className="btn" onClick={onBack}>
-          Back to words
+          Back to result
         </button>
-      </div>
-
-      <p className="countdown">Next words in {untilNextDay(now)}</p>
-
-      <div className="toast-fixed" aria-live="polite">
-        {game.toast && (
-          <div key={game.toast.id} className="toast">
-            {game.toast.text}
-          </div>
-        )}
       </div>
     </>
   );
