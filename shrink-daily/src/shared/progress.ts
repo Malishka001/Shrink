@@ -4,20 +4,106 @@ export const LOCAL_STORAGE_KEY = 'shrink-v1';
 
 const REDIS_PREFIX = 'shrink:v1';
 
-/** The puzzle day, as a UTC date string (YYYY-MM-DD). */
-export const dayKey = (date: Date = new Date()): string =>
-  date.toISOString().slice(0, 10);
-
-/** Redis key for one user's progress on one day. */
-export const progressRedisKey = (day: string, userId: string): string =>
-  `${REDIS_PREFIX}:progress:${day}:${userId}`;
-
-/** Redis key for a user's reset counter; bumping it tells clients to wipe local progress. */
-export const resetEpochRedisKey = (userId: string): string =>
-  `${REDIS_PREFIX}:reset-epoch:${userId}`;
-
-export type SessionResponse = {
-  type: 'session';
-  day: string;
-  resetEpoch: number;
+export const redisKeys = {
+  /** JSON DayProgress for a logged-in user. */
+  progress: (day: string, userId: string) =>
+    `${REDIS_PREFIX}:progress:${day}:${userId}`,
+  /** Bumped by "Reset my Shrink progress"; clients then clear today locally. */
+  resetEpoch: (userId: string) => `${REDIS_PREFIX}:reset-epoch:${userId}`,
+  /** Hash of a player's recorded results: "0" | "1" | "2" -> undos, "done", "shared". */
+  record: (day: string, playerId: string) =>
+    `${REDIS_PREFIX}:record:${day}:${playerId}`,
+  /** Hash of undo bucket ("0".."5") -> players, per word. */
+  distribution: (day: string, level: number) =>
+    `${REDIS_PREFIX}:dist:${day}:${level}`,
+  /** Hash of day total undos -> players who finished all three. */
+  totals: (day: string) => `${REDIS_PREFIX}:totals:${day}`,
+  /** Hash { last: day, count } for a user's daily streak. */
+  streak: (userId: string) => `${REDIS_PREFIX}:streak:${userId}`,
+  /** Set once per day by the scheduler so a retry can't post twice. */
+  dailyPost: (day: string) => `${REDIS_PREFIX}:daily-post:${day}`,
 };
+
+export type WordProgress = {
+  /** Original letter indexes removed so far in the current attempt, in order. */
+  removed: number[];
+  /** Undos made before the first solve. This is the word's score. */
+  undos: number;
+  solved: boolean;
+  /** Distinct solved paths, each as words joined by ">". The first is the scored one. */
+  found: string[];
+};
+
+export type DayProgress = {
+  day: string;
+  words: [WordProgress, WordProgress, WordProgress];
+};
+
+export const emptyWord = (): WordProgress => ({
+  removed: [],
+  undos: 0,
+  solved: false,
+  found: [],
+});
+
+export const emptyDay = (day: string): DayProgress => ({
+  day,
+  words: [emptyWord(), emptyWord(), emptyWord()],
+});
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+const MAX_UNDOS = 100_000;
+const MAX_FOUND = 64;
+
+const parseWord = (value: unknown, length: number): WordProgress | null => {
+  if (!isRecord(value)) return null;
+  const { removed, undos, solved, found } = value;
+  if (!Array.isArray(removed) || removed.length >= length) return null;
+  const indexes: number[] = [];
+  for (const i of removed) {
+    if (typeof i !== 'number' || !Number.isInteger(i)) return null;
+    if (i < 0 || i >= length || indexes.includes(i)) return null;
+    indexes.push(i);
+  }
+  if (typeof undos !== 'number' || !Number.isInteger(undos)) return null;
+  if (undos < 0 || undos > MAX_UNDOS) return null;
+  if (typeof solved !== 'boolean') return null;
+  if (!Array.isArray(found) || found.length > MAX_FOUND) return null;
+  const paths: string[] = [];
+  for (const p of found) {
+    if (typeof p !== 'string' || p.length > 64) return null;
+    if (!paths.includes(p)) paths.push(p);
+  }
+  if (solved !== paths.length > 0) return null;
+  return { removed: indexes, undos, solved, found: paths };
+};
+
+/**
+ * Validates an untrusted value (request body or localStorage) against the
+ * day's puzzle word lengths. Returns null if anything is off.
+ */
+export const parseDayProgress = (
+  value: unknown,
+  lengths: readonly number[]
+): DayProgress | null => {
+  if (!isRecord(value)) return null;
+  const { day, words } = value;
+  if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
+  if (!Array.isArray(words) || words.length !== 3) return null;
+  const [a, b, c] = words.map((w: unknown, i) => parseWord(w, lengths[i] ?? 0));
+  if (!a || !b || !c) return null;
+  // Words unlock in order.
+  if ((b.solved || b.removed.length > 0) && !a.solved) return null;
+  if ((c.solved || c.removed.length > 0) && !b.solved) return null;
+  return { day, words: [a, b, c] };
+};
+
+/** Rough measure of how far along a day's progress is, to pick the newer copy. */
+export const progressWeight = (p: DayProgress): number =>
+  p.words.reduce(
+    (sum, w) =>
+      sum + (w.solved ? 1000 : 0) + w.found.length * 10 + w.removed.length,
+    0
+  );

@@ -1,105 +1,93 @@
 import { Hono } from 'hono';
-import { context, redis, reddit } from '@devvit/web/server';
+import { context } from '@devvit/web/server';
 import type {
-  DecrementResponse,
-  IncrementResponse,
-  InitResponse,
+  ErrorResponse,
+  ProgressResponse,
+  ShareResponse,
+  StateResponse,
 } from '../../shared/api';
-import { dayKey, type SessionResponse } from '../../shared/progress';
-import { getResetEpoch } from '../core/progress';
-
-type ErrorResponse = {
-  status: 'error';
-  message: string;
-};
+import { dayKey, puzzlesFor } from '../../shared/game';
+import { parseDayProgress } from '../../shared/progress';
+import {
+  getCrowd,
+  getRecord,
+  getResetEpoch,
+  getSavedProgress,
+  playerId,
+  saveProgress,
+  shareToComments,
+  verifyProgress,
+} from '../core/progress';
 
 export const api = new Hono();
 
-api.get('/init', async (c) => {
-  const { postId } = context;
+const lengthsFor = (day: string) => puzzlesFor(day).map((p) => p.word.length);
 
-  if (!postId) {
-    console.error('API Init Error: postId not found in devvit context');
-    return c.json<ErrorResponse>(
-      {
-        status: 'error',
-        message: 'postId is required but missing from context',
-      },
-      400
-    );
-  }
-
+const parseJson = (text: string | undefined): unknown => {
+  if (!text) return null;
   try {
-    const [count, username] = await Promise.all([
-      redis.get('count'),
-      reddit.getCurrentUsername(),
-    ]);
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+};
 
-    return c.json<InitResponse>({
-      type: 'init',
-      postId: postId,
-      count: count ? parseInt(count) : 0,
-      username: username ?? 'anonymous',
+api.get('/state', async (c) => {
+  const day = dayKey();
+  const { userId } = context;
+  const player = playerId();
+  try {
+    const [resetEpoch, saved, crowd, record] = await Promise.all([
+      userId ? getResetEpoch(userId) : Promise.resolve(0),
+      userId ? getSavedProgress(day, userId) : Promise.resolve(undefined),
+      getCrowd(day, player),
+      userId ? getRecord(day, userId) : Promise.resolve({}),
+    ]);
+    return c.json<StateResponse>({
+      type: 'state',
+      day,
+      resetEpoch,
+      loggedIn: Boolean(userId),
+      progress: parseDayProgress(parseJson(saved), lengthsFor(day)),
+      shared: 'shared' in record,
+      crowd,
     });
   } catch (error) {
-    console.error(`API Init Error for post ${postId}:`, error);
-    let errorMessage = 'Unknown error during initialization';
-    if (error instanceof Error) {
-      errorMessage = `Initialization failed: ${error.message}`;
-    }
+    console.error(`State error: ${error}`);
     return c.json<ErrorResponse>(
-      { status: 'error', message: errorMessage },
-      400
+      { type: 'error', message: 'Could not load state' },
+      500
     );
   }
 });
 
-api.get('/session', async (c) => {
-  const { userId } = context;
-  const resetEpoch = userId ? await getResetEpoch(userId) : 0;
-  return c.json<SessionResponse>({
-    type: 'session',
-    day: dayKey(),
-    resetEpoch,
-  });
-});
-
-api.post('/increment', async (c) => {
-  const { postId } = context;
-  if (!postId) {
+api.post('/progress', async (c) => {
+  const day = dayKey();
+  const body: unknown = await c.req.json().catch(() => null);
+  const parsed = parseDayProgress(body, lengthsFor(day));
+  const progress = parsed && parsed.day === day ? verifyProgress(parsed) : null;
+  if (!progress) {
     return c.json<ErrorResponse>(
-      {
-        status: 'error',
-        message: 'postId is required',
-      },
+      { type: 'error', message: 'Invalid progress' },
       400
     );
   }
-
-  const count = await redis.incrBy('count', 1);
-  return c.json<IncrementResponse>({
-    count,
-    postId,
-    type: 'increment',
-  });
-});
-
-api.post('/decrement', async (c) => {
-  const { postId } = context;
-  if (!postId) {
+  try {
+    await saveProgress(progress);
+    return c.json<ProgressResponse>({
+      type: 'progress',
+      crowd: await getCrowd(day, playerId()),
+    });
+  } catch (error) {
+    console.error(`Progress error: ${error}`);
     return c.json<ErrorResponse>(
-      {
-        status: 'error',
-        message: 'postId is required',
-      },
-      400
+      { type: 'error', message: 'Could not save progress' },
+      500
     );
   }
+});
 
-  const count = await redis.incrBy('count', -1);
-  return c.json<DecrementResponse>({
-    count,
-    postId,
-    type: 'decrement',
-  });
+api.post('/share', async (c) => {
+  const result = await shareToComments();
+  return c.json<ShareResponse>(result, result.status === 'error' ? 400 : 200);
 });

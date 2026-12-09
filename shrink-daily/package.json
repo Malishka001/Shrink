@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
+    "data": "node tools/build-data.mjs",
     "deploy": "npm run test:types && npm run lint && devvit upload",
     "dev": "devvit playtest",
     "launch": "npm run deploy && devvit publish",
@@ -21,6 +22,8 @@
   "dependencies": {
     "@devvit/start": "0.15.7",
     "@devvit/web": "0.15.7",
+    "@fontsource-variable/instrument-sans": "5.3.1",
+    "@fontsource/zilla-slab": "5.3.1",
     "@hono/node-server": "2.1.11",
     "devvit": "0.15.7",
     "hono": "5.0.0",
@@ -42,6 +45,7 @@
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "typescript-eslint": "8.73.0",
-    "vite": "8.4.2"
+    "vite": "8.4.2",
+    "wordlist-english": "1.2.1"
   }
 }

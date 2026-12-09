@@ -8,7 +8,7 @@ export const menu = new Hono();
 
 menu.post('/post-create', async (c) => {
   try {
-    const post = await createPost();
+    const post = await createPost("Shrink – today's words");
 
     return c.json<UiResponse>(
       {
@@ -18,12 +18,7 @@ menu.post('/post-create', async (c) => {
     );
   } catch (error) {
     console.error(`Error creating post: ${error}`);
-    return c.json<UiResponse>(
-      {
-        showToast: 'Failed to create post',
-      },
-      400
-    );
+    return c.json<UiResponse>({ showToast: 'Failed to create post' }, 400);
   }
 });
 
@@ -48,19 +43,4 @@ menu.post('/reset-progress', async (c) => {
     console.error(`Error resetting progress: ${error}`);
     return c.json<UiResponse>({ showToast: 'Failed to reset progress' }, 400);
   }
-});
-
-menu.post('/example-form', async (c) => {
-  return c.json<UiResponse>(
-    {
-      showForm: {
-        name: 'exampleForm',
-        form: {
-          title: 'Example form',
-          fields: [{ name: 'message', label: 'Message', type: 'string' }],
-        },
-      },
-    },
-    200
-  );
 });

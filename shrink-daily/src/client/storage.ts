@@ -1,23 +1,26 @@
-import { LOCAL_STORAGE_KEY, type SessionResponse } from '../shared/progress';
+import {
+  LOCAL_STORAGE_KEY,
+  parseDayProgress,
+  type DayProgress,
+} from '../shared/progress';
 
 // Shape stored under LOCAL_STORAGE_KEY ("shrink-v1").
-// `days` maps a UTC day (YYYY-MM-DD) to that day's progress; the game will
-// define the progress shape later, so it stays as `unknown` for now.
-export type LocalStore = {
+type LocalStore = {
+  /** Last reset epoch seen from the server (see "Reset my Shrink progress"). */
   resetEpoch: number;
+  /** Day (YYYY-MM-DD) -> DayProgress. Only the last few days are kept. */
   days: Record<string, unknown>;
 };
 
-const emptyStore = (): LocalStore => ({ resetEpoch: 0, days: {} });
+const KEEP_DAYS = 3;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-export const readStore = (): LocalStore => {
+const readStore = (): LocalStore => {
   try {
     const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-    if (!raw) return emptyStore();
-    const parsed: unknown = JSON.parse(raw);
+    const parsed: unknown = raw ? JSON.parse(raw) : null;
     if (
       isRecord(parsed) &&
       typeof parsed.resetEpoch === 'number' &&
@@ -28,10 +31,10 @@ export const readStore = (): LocalStore => {
   } catch (err) {
     console.error('Failed to read local progress', err);
   }
-  return emptyStore();
+  return { resetEpoch: 0, days: {} };
 };
 
-export const writeStore = (store: LocalStore): void => {
+const writeStore = (store: LocalStore): void => {
   try {
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(store));
   } catch (err) {
@@ -39,23 +42,33 @@ export const writeStore = (store: LocalStore): void => {
   }
 };
 
+export const loadLocalDay = (
+  day: string,
+  lengths: readonly number[]
+): DayProgress | null => parseDayProgress(readStore().days[day], lengths);
+
+export const saveLocalDay = (progress: DayProgress): void => {
+  const store = readStore();
+  const days: Record<string, unknown> = { [progress.day]: progress };
+  // Keep the most recent few days only.
+  Object.keys(store.days)
+    .filter((d) => d !== progress.day)
+    .sort()
+    .slice(-(KEEP_DAYS - 1))
+    .forEach((d) => {
+      days[d] = store.days[d];
+    });
+  writeStore({ resetEpoch: store.resetEpoch, days });
+};
+
 /**
- * Fetches the server's day and reset epoch. If a mod used "Reset my Shrink
- * progress" since this browser last synced, today's local entry is removed.
+ * If a mod used "Reset my Shrink progress" since this browser last synced,
+ * removes the local entry for that day. Returns true if anything was cleared.
  */
-export const syncWithServer = async (): Promise<SessionResponse | null> => {
-  try {
-    const res = await fetch('/api/session');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const session: SessionResponse = await res.json();
-    const store = readStore();
-    if (store.resetEpoch !== session.resetEpoch) {
-      const { [session.day]: _removed, ...rest } = store.days;
-      writeStore({ resetEpoch: session.resetEpoch, days: rest });
-    }
-    return session;
-  } catch (err) {
-    console.error('Failed to sync session', err);
-    return null;
-  }
+export const applyResetEpoch = (resetEpoch: number, day: string): boolean => {
+  const store = readStore();
+  if (store.resetEpoch === resetEpoch) return false;
+  const { [day]: _cleared, ...rest } = store.days;
+  writeStore({ resetEpoch, days: rest });
+  return true;
 };
