@@ -47,7 +47,10 @@ export const Play = ({ game, onResult }: PlayProps) => {
         <section className="board" aria-label={`${LEVEL_NAMES[level]} word`}>
           <div className="toast-slot" aria-live="polite">
             {game.toast && (
-              <div key={game.toast.id} className="toast">
+              <div
+                key={game.toast.id}
+                className={`toast${game.toast.text === 'Shrunk' ? ' win' : ''}`}
+              >
                 {game.toast.text}
               </div>
             )}
@@ -82,6 +85,9 @@ export const Play = ({ game, onResult }: PlayProps) => {
         {complete ? (
           <div className="panel">
             <Seal />
+            {current.undos === 0 && current.wrong === 0 && (
+              <p className="flawless">Flawless</p>
+            )}
             <h2>Solved with {scoreLabel(current)}</h2>
             <p>{pathsLabel(current.found.length, puzzle.paths)}</p>
             <div className="actions">

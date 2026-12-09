@@ -9,7 +9,7 @@ type TitleProps = {
 };
 
 export const Title = ({ dateLine, ready, onPlay, onHowTo }: TitleProps) => (
-  <main className="screen">
+  <main className="screen enter">
     <div className="center-stack">
       <Wordmark size={44} />
       <Ornament />

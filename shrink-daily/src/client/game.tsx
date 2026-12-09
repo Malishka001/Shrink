@@ -87,7 +87,7 @@ export const App = () => {
           />
         </>
       ) : (
-        <main className="screen">
+        <main key={screen} className="screen enter">
           <TopBar
             dateLine={dateLine}
             onHome={() => setScreen('title')}

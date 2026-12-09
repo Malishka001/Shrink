@@ -33,6 +33,7 @@ export const Tray = ({
   onPluck,
 }: TrayProps) => {
   const tiles = useRef(new Map<number, HTMLButtonElement>());
+  const trayRef = useRef<HTMLDivElement>(null);
   const off = (start.length - remaining.length) / 2;
 
   // Small one-off animations on existing blocks (no re-mount needed).
@@ -41,12 +42,29 @@ export const Tray = ({
     const el = tiles.current.get(move.orig);
     if (!el) return;
     if (move.kind === 'nudge') {
-      // Wrong tap: the block rattles in its slot and darkens for a moment.
+      // Wrong tap: the block rattles with a flash of red ink, and the whole
+      // tray gives a small jolt.
+      trayRef.current?.animate(
+        [
+          { transform: 'none' },
+          { transform: 'translateX(-3px)' },
+          { transform: 'translateX(3px)' },
+          { transform: 'translateX(-1px)' },
+          { transform: 'none' },
+        ],
+        { duration: 220, easing: 'ease-out' }
+      );
       el.animate(
         [
           { transform: 'none', filter: 'none' },
-          { transform: 'translate(-4px, -2px)', filter: 'brightness(0.82)' },
-          { transform: 'translate(4px, 0)', filter: 'brightness(0.82)' },
+          {
+            transform: 'translate(-5px, -3px) scale(1.06)',
+            filter: 'sepia(1) saturate(3.5) hue-rotate(-28deg) brightness(0.8)',
+          },
+          {
+            transform: 'translate(5px, 0)',
+            filter: 'sepia(1) saturate(3.5) hue-rotate(-28deg) brightness(0.8)',
+          },
           { transform: 'translate(-3px, 0)' },
           { transform: 'translate(2px, 0)' },
           { transform: 'none', filter: 'none' },
@@ -71,7 +89,7 @@ export const Tray = ({
   };
 
   return (
-    <div className={`tray${solved ? ' solved' : ''}`}>
+    <div ref={trayRef} className={`tray${solved ? ' solved' : ''}`}>
       <div
         className={`rail${deadEnd ? ' dead' : ''}`}
         style={railStyle}
@@ -105,7 +123,49 @@ export const Tray = ({
             {move.letter}
           </span>
         )}
+        {move?.kind === 'pluck' && (
+          <Burst
+            key={`burst-${move.id}`}
+            seed={move.id}
+            big={move.final}
+            style={tileStyle(move.slot, move.off)}
+          />
+        )}
       </div>
     </div>
+  );
+};
+
+type BurstProps = {
+  seed: number;
+  /** The solving move: more, brighter sparks. */
+  big: boolean;
+  style: CSSProperties;
+};
+
+/** Wood chips flying off a plucked block (brass sparks when it solves). */
+const Burst = ({ seed, big, style }: BurstProps) => {
+  const count = big ? 16 : 7;
+  const pieces = Array.from({ length: count }, (_, i) => {
+    // Cheap deterministic jitter per piece.
+    const r = Math.sin(seed * 97.3 + i * 12.9898) * 43758.5453;
+    const j = r - Math.floor(r);
+    const angle = (i / count) * Math.PI * 2 + j * 0.8;
+    const dist = (big ? 46 : 26) + j * (big ? 34 : 18);
+    const vars: CSSProperties & Record<'--dx' | '--dy' | '--r', string> = {
+      '--dx': `${Math.cos(angle) * dist}px`,
+      '--dy': `${Math.sin(angle) * dist - (big ? 10 : 14)}px`,
+      '--r': `${Math.round((j - 0.5) * 540)}deg`,
+    };
+    return <i key={i} style={vars} />;
+  });
+  return (
+    <span
+      className={`burst${big ? ' big' : ''}`}
+      style={style}
+      aria-hidden="true"
+    >
+      {pieces}
+    </span>
   );
 };
